@@ -1,0 +1,108 @@
+<view class="page">
+    <view wx:if="{{authState === 'checking'}}" class="card state-card">
+        <text class="state-text">加载中…</text>
+    </view>
+
+    <view wx:elif="{{authState === 'signed-out'}}" class="card state-card">
+        <text class="state-title">登录后开始记录</text>
+        <text class="state-desc">宝宝的食谱保存在云端，爸爸妈妈登录同一个家庭就能一起记录。</text>
+        <button class="btn-primary" bindtap="goLogin">去登录</button>
+    </view>
+
+    <view wx:elif="{{!hasFamily}}" class="card state-card">
+        <text class="state-title">先建立一个家庭</text>
+        <text class="state-desc">建立家庭后，家人用邀请码加入，就能看到同一份辅食记录。</text>
+        <button class="btn-primary" bindtap="goFamily">去设置</button>
+    </view>
+
+    <block wx:else>
+        <!-- 宝宝月龄卡片 -->
+        <view class="baby-card" bindtap="goBaby">
+            <view class="baby-left">
+                <text class="baby-name">{{baby.name || '添加宝宝'}}</text>
+                <text class="baby-age" wx:if="{{hasBaby}}">{{ageText}}</text>
+                <text class="baby-age" wx:else>点这里填写出生日期，才有月龄建议</text>
+            </view>
+            <view class="baby-right">
+                <text class="baby-stage" wx:if="{{hasBaby}}">{{stage.title}}</text>
+                <text class="baby-edit">档案 ›</text>
+            </view>
+        </view>
+
+        <!-- 今日建议 -->
+        <view class="card" wx:if="{{hasBaby}}">
+            <view class="card-head">
+                <text class="card-title">今日辅食建议</text>
+                <text class="card-date">{{todayLabel}}</text>
+            </view>
+            <text class="advice-headline">{{daily.headline}}</text>
+            <view class="advice-item" wx:for="{{daily.items}}" wx:key="*this">
+                <view class="advice-dot"></view>
+                <text class="advice-text">{{item}}</text>
+            </view>
+            <view class="advice-meta">
+                <text class="meta-item">质地：{{stage.texture}}</text>
+                <text class="meta-item">辅食：{{stage.mealsPerDay}}</text>
+                <text class="meta-item">奶量：{{stage.milkPerDay}}</text>
+            </view>
+            <view class="link-row" bindtap="goAdvice">
+                <text class="link-text">查看 {{stage.title}} 完整建议</text>
+                <text class="link-arrow">›</text>
+            </view>
+        </view>
+
+        <!-- 今日记录 -->
+        <view class="card">
+            <view class="card-head">
+                <text class="card-title">今天吃了什么</text>
+                <text class="card-date">{{todayLabel}}</text>
+            </view>
+
+            <view wx:if="{{loading}}" class="inline-state">加载中…</view>
+
+            <view wx:elif="{{error}}" class="inline-error">
+                <text class="error-text">{{error}}</text>
+                <view class="retry" bindtap="onRetry">重试</view>
+            </view>
+
+            <block wx:else>
+                <view class="meal-group" wx:for="{{mealGroups}}" wx:for-item="group" wx:key="type">
+                    <view class="meal-head">
+                        <text class="meal-name">{{group.type}}</text>
+                        <view class="meal-add" data-meal="{{group.type}}" bindtap="goAddLog">+ 添加</view>
+                    </view>
+                    <view wx:if="{{group.items.length === 0}}" class="meal-empty">还没记录</view>
+                    <view
+                        class="log-item"
+                        wx:for="{{group.items}}"
+                        wx:for-item="log"
+                        wx:key="id"
+                        data-id="{{log.id}}"
+                        bindtap="goEditLog"
+                    >
+                        <view class="log-main">
+                            <text class="log-title">{{log.title}}</text>
+                            <text class="log-sub" wx:if="{{log.amount || log.reaction}}">
+                                {{log.amount}}{{log.amount && log.reaction ? ' · ' : ''}}{{log.reaction}}
+                            </text>
+                            <text class="log-note" wx:if="{{log.note}}">{{log.note}}</text>
+                        </view>
+                        <view
+                            class="log-recipe"
+                            wx:if="{{log.recipe_id}}"
+                            data-id="{{log.recipe_id}}"
+                            catchtap="goRecipe"
+                        >做法</view>
+                    </view>
+                </view>
+
+                <view wx:if="{{logs.length === 0}}" class="empty-tip">
+                    <text class="empty-text">今天还没有记录，点上面的「+ 添加」开始记第一餐。</text>
+                </view>
+            </block>
+        </view>
+
+        <view class="footer-link" bindtap="goCalendar">查看本周 / 本月记录 ›</view>
+        <view class="footer-link footer-link-strong" bindtap="goSummary">看本周营养总结 ›</view>
+    </block>
+</view>

@@ -1,0 +1,209 @@
+<view class="page">
+    <view wx:if="{{authState === 'checking'}}" class="card state-card">
+        <text class="state-text">加载中…</text>
+    </view>
+
+    <view wx:elif="{{authState === 'signed-out'}}" class="card state-card">
+        <text class="state-title">登录后查看总结</text>
+        <button class="btn-primary" bindtap="goLogin">去登录</button>
+    </view>
+
+    <view wx:elif="{{!hasFamily}}" class="card state-card">
+        <text class="state-title">先建立一个家庭</text>
+        <button class="btn-primary" bindtap="goFamily">去设置</button>
+    </view>
+
+    <block wx:else>
+        <!-- 视图切换 -->
+        <view class="toolbar">
+            <view class="seg">
+                <view
+                    class="seg-item {{view === 'week' ? 'seg-active' : ''}}"
+                    data-view="week"
+                    bindtap="onSwitchView"
+                >周总结</view>
+                <view
+                    class="seg-item {{view === 'month' ? 'seg-active' : ''}}"
+                    data-view="month"
+                    bindtap="onSwitchView"
+                >月总结</view>
+            </view>
+            <view class="today-btn" bindtap="onToday">回到今天</view>
+        </view>
+
+        <view class="nav">
+            <view class="nav-btn" bindtap="onPrev">‹</view>
+            <text class="nav-title">{{rangeTitle}}</text>
+            <view class="nav-btn" bindtap="onNext">›</view>
+        </view>
+
+        <view wx:if="{{loading}}" class="card inline-state">加载中…</view>
+
+        <view wx:elif="{{error}}" class="card inline-error">
+            <text class="error-text">{{error}}</text>
+            <view class="retry" bindtap="onRetry">重试</view>
+        </view>
+
+        <block wx:elif="{{report}}">
+            <!-- 评分 -->
+            <view class="score-card grade-{{report.grade || 'none'}}">
+                <view class="score-top">
+                    <view class="score-ring">
+                        <text class="score-num" wx:if="{{report.score !== null}}">{{report.score}}</text>
+                        <text class="score-num score-num-empty" wx:else>—</text>
+                        <text class="score-unit" wx:if="{{report.score !== null}}">分</text>
+                    </view>
+                    <view class="score-main">
+                        <text class="score-grade" wx:if="{{report.grade}}">{{report.grade}} 级 · {{report.gradeText}}</text>
+                        <text class="score-grade" wx:else>{{report.gradeText}}</text>
+                        <text class="score-age">{{report.ageLabel}}</text>
+                        <text class="score-stage">{{report.stageTitle}}</text>
+                    </view>
+                </view>
+                <view class="score-stats">
+                    <view class="stat">
+                        <text class="stat-num">{{report.recordedDays}}</text>
+                        <text class="stat-label">记录天数</text>
+                    </view>
+                    <view class="stat">
+                        <text class="stat-num">{{report.mealCount}}</text>
+                        <text class="stat-label">总餐数</text>
+                    </view>
+                    <view class="stat">
+                        <text class="stat-num">{{report.avgMeals}}</text>
+                        <text class="stat-label">日均餐数</text>
+                    </view>
+                    <view class="stat">
+                        <text class="stat-num">{{report.foodCount}}</text>
+                        <text class="stat-label">食材种类</text>
+                    </view>
+                </view>
+            </view>
+
+            <!-- 结论 -->
+            <view class="card" wx:if="{{report.findings.length > 0}}">
+                <text class="card-title">这段时间吃得怎么样</text>
+                <view class="finding finding-{{item.level}}" wx:for="{{report.findings}}" wx:key="title">
+                    <view class="finding-dot"></view>
+                    <view class="finding-main">
+                        <text class="finding-title">{{item.title}}</text>
+                        <text class="finding-detail">{{item.detail}}</text>
+                    </view>
+                </view>
+            </view>
+
+            <!-- 建议 -->
+            <view class="card" wx:if="{{report.suggestions.length > 0}}">
+                <text class="card-title">下一步怎么调</text>
+                <view class="tip-item" wx:for="{{report.suggestions}}" wx:key="*this">
+                    <text class="tip-index">{{index + 1}}</text>
+                    <text class="tip-text">{{item}}</text>
+                </view>
+            </view>
+
+            <!-- 营养全面性 -->
+            <view class="card">
+                <text class="card-title">营养是否全面</text>
+                <text class="card-sub">按当前月龄，每类应该吃到的餐数与实际对比</text>
+
+                <view class="group-item" wx:for="{{report.groups}}" wx:key="key">
+                    <view class="group-head">
+                        <view class="group-name-wrap">
+                            <text class="group-name">{{item.label}}</text>
+                            <text class="group-tag tag-required" wx:if="{{item.required}}">必备</text>
+                            <text class="group-tag tag-extra" wx:else>可选</text>
+                        </view>
+                        <text class="group-status status-{{item.status}}">{{item.statusText}}</text>
+                    </view>
+                    <view class="bar">
+                        <view class="bar-fill fill-{{item.status}}" style="width: {{item.barWidth}}%"></view>
+                    </view>
+                    <view class="group-foot">
+                        <text class="group-meta">{{item.meals}} 餐 · 覆盖 {{item.days}} 天</text>
+                        <text class="group-meta" wx:if="{{item.required}}">建议至少 {{item.need}} 餐</text>
+                        <text class="group-meta" wx:else>{{item.desc}}</text>
+                    </view>
+                </view>
+            </view>
+
+            <!-- 富铁 -->
+            <view class="card" wx:if="{{report.iron.status !== 'extra'}}">
+                <view class="card-head">
+                    <text class="card-title">补铁情况</text>
+                    <text class="group-status status-{{report.iron.status}}">
+                        {{report.iron.status === 'good' ? '够用' : (report.iron.status === 'low' ? '偏少' : '没有')}}
+                    </text>
+                </view>
+                <view class="bar">
+                    <view class="bar-fill fill-{{report.iron.status}}" style="width: {{report.ironBar}}%"></view>
+                </view>
+                <text class="group-meta">含富铁食材 {{report.iron.meals}} 餐（建议至少 {{report.iron.need}} 餐）</text>
+                <view class="chips" wx:if="{{report.iron.sources.length > 0}}">
+                    <view class="chip" wx:for="{{report.iron.sources}}" wx:key="name">
+                        <text class="chip-name">{{item.name}}</text>
+                        <text class="chip-count">{{item.count}}</text>
+                    </view>
+                </view>
+            </view>
+
+            <!-- 食材多样性 -->
+            <view class="card" wx:if="{{report.variety.status !== 'extra'}}">
+                <view class="card-head">
+                    <text class="card-title">食材多样性</text>
+                    <text class="group-status status-{{report.variety.status}}">
+                        {{report.variety.status === 'good' ? '丰富' : '偏少'}}
+                    </text>
+                </view>
+                <view class="bar">
+                    <view class="bar-fill fill-{{report.variety.status}}" style="width: {{report.varietyBar}}%"></view>
+                </view>
+                <text class="group-meta">平均每周约 {{report.variety.perWeek}} 种（满周建议 {{report.variety.target}} 种以上）</text>
+
+                <text class="sub-title">吃得最多的食材</text>
+                <view class="chips" wx:if="{{report.variety.top.length > 0}}">
+                    <view class="chip" wx:for="{{report.variety.top}}" wx:key="name">
+                        <text class="chip-name">{{item.name}}</text>
+                        <text class="chip-count">{{item.meals}}</text>
+                    </view>
+                </view>
+                <view wx:else class="empty-tip">这段时间没有识别到具体食材</view>
+            </view>
+
+            <!-- 进食反应 -->
+            <view class="card">
+                <text class="card-title">进食反应</text>
+                <view class="reaction-row">
+                    <view class="reaction reaction-good">
+                        <text class="reaction-num">{{report.reactions.loved}}</text>
+                        <text class="reaction-label">很爱吃</text>
+                    </view>
+                    <view class="reaction reaction-mid">
+                        <text class="reaction-num">{{report.reactions.some}}</text>
+                        <text class="reaction-label">吃了一些</text>
+                    </view>
+                    <view class="reaction reaction-bad">
+                        <text class="reaction-num">{{report.reactions.disliked}}</text>
+                        <text class="reaction-label">不爱吃</text>
+                    </view>
+                    <view class="reaction reaction-allergy">
+                        <text class="reaction-num">{{report.reactions.allergy}}</text>
+                        <text class="reaction-label">过敏</text>
+                    </view>
+                </view>
+                <view class="dislike-box" wx:if="{{report.reactions.dislikedItems.length > 0}}">
+                    <text class="dislike-label">不爱吃的有：</text>
+                    <text class="dislike-text">{{report.reactions.dislikedItems.join('、')}}</text>
+                </view>
+                <view class="dislike-box dislike-allergy" wx:if="{{report.reactions.allergyItems.length > 0}}">
+                    <text class="dislike-label">出现过敏的有：</text>
+                    <text class="dislike-text">{{report.reactions.allergyItems.join('、')}}</text>
+                </view>
+                <text class="group-meta" wx:if="{{report.reactions.none > 0}}">另有 {{report.reactions.none}} 餐没记反应</text>
+            </view>
+
+            <view class="disclaimer">{{report.disclaimer}}</view>
+
+            <view class="footer-link" bindtap="goCalendar">去日历补记录 ›</view>
+        </block>
+    </block>
+</view>

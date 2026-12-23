@@ -1,0 +1,137 @@
+.page {
+    padding: 32rpx 32rpx 64rpx;
+}
+
+.card {
+    padding: 40rpx 32rpx;
+    background: #ffffff;
+    border-radius: 28rpx;
+    box-shadow: 0 8rpx 28rpx rgba(31, 35, 41, 0.06);
+}
+
+.state-card {
+    text-align: center;
+}
+
+.state-text {
+    font-size: 28rpx;
+    color: #8a94a6;
+}
+
+.card-title {
+    display: block;
+    font-size: 34rpx;
+    font-weight: 700;
+    color: #1f2329;
+}
+
+.card-desc {
+    display: block;
+    margin-top: 14rpx;
+    font-size: 26rpx;
+    line-height: 1.7;
+    color: #5a6475;
+}
+
+.field-label {
+    display: block;
+    margin-top: 32rpx;
+    font-size: 26rpx;
+    font-weight: 600;
+    color: #1f2329;
+}
+
+.field-input {
+    height: 84rpx;
+    padding: 0 24rpx;
+    margin-top: 16rpx;
+    font-size: 28rpx;
+    color: #1f2329;
+    background: #f4f6fb;
+    border-radius: 18rpx;
+}
+
+.field-picker {
+    height: 84rpx;
+    line-height: 84rpx;
+    padding: 0 24rpx;
+    margin-top: 16rpx;
+    background: #f4f6fb;
+    border-radius: 18rpx;
+}
+
+.picker-value {
+    font-size: 28rpx;
+    color: #1f2329;
+}
+
+.picker-placeholder {
+    font-size: 28rpx;
+    color: #a8b1c0;
+}
+
+.field-textarea {
+    width: 100%;
+    box-sizing: border-box;
+    height: 160rpx;
+    padding: 20rpx 24rpx;
+    margin-top: 16rpx;
+    font-size: 28rpx;
+    color: #1f2329;
+    background: #f4f6fb;
+    border-radius: 18rpx;
+}
+
+.chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 16rpx;
+}
+
+.chip {
+    padding: 14rpx 32rpx;
+    margin: 0 16rpx 16rpx 0;
+    font-size: 26rpx;
+    color: #5a6475;
+    background: #f4f6fb;
+    border-radius: 999rpx;
+}
+
+.chip-active {
+    color: #ff7a59;
+    background: #fff1ec;
+    font-weight: 600;
+}
+
+.btn-primary {
+    margin-top: 40rpx;
+    height: 88rpx;
+    line-height: 88rpx;
+    font-size: 30rpx;
+    font-weight: 600;
+    color: #ffffff;
+    background: #ff7a59;
+    border-radius: 20rpx;
+}
+
+.btn-danger {
+    margin-top: 20rpx;
+    height: 80rpx;
+    line-height: 80rpx;
+    font-size: 28rpx;
+    color: #e5484d;
+    background: #fdecec;
+    border-radius: 20rpx;
+}
+
+.btn-primary::after,
+.btn-danger::after {
+    border: none;
+}
+
+.error-text {
+    display: block;
+    margin-top: 24rpx;
+    font-size: 26rpx;
+    color: #e5484d;
+}

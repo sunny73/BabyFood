@@ -1,0 +1,291 @@
+.page {
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: 24rpx 32rpx 64rpx;
+}
+
+.card {
+    box-sizing: border-box;
+    padding: 36rpx 32rpx;
+    background: #ffffff;
+    border-radius: 28rpx;
+    box-shadow: 0 8rpx 28rpx rgba(31, 35, 41, 0.06);
+}
+
+.state-card {
+    padding: 72rpx 40rpx;
+    text-align: center;
+}
+
+.state-text {
+    font-size: 28rpx;
+    color: #8a94a6;
+}
+
+.state-title {
+    display: block;
+    font-size: 34rpx;
+    font-weight: 700;
+    color: #1f2329;
+}
+
+.card-title {
+    display: block;
+    font-size: 34rpx;
+    font-weight: 700;
+    color: #1f2329;
+}
+
+.field-label {
+    display: block;
+    margin-top: 32rpx;
+    font-size: 26rpx;
+    font-weight: 600;
+    color: #1f2329;
+}
+
+.field-input {
+    height: 84rpx;
+    padding: 0 24rpx;
+    margin-top: 16rpx;
+    font-size: 28rpx;
+    color: #1f2329;
+    background: #f4f6fb;
+    border-radius: 18rpx;
+}
+
+.field-picker {
+    height: 84rpx;
+    line-height: 84rpx;
+    padding: 0 24rpx;
+    margin-top: 16rpx;
+    background: #f4f6fb;
+    border-radius: 18rpx;
+}
+
+.picker-value {
+    font-size: 28rpx;
+    color: #1f2329;
+}
+
+.field-textarea {
+    width: 100%;
+    box-sizing: border-box;
+    height: 160rpx;
+    padding: 20rpx 24rpx;
+    margin-top: 16rpx;
+    font-size: 28rpx;
+    color: #1f2329;
+    background: #f4f6fb;
+    border-radius: 18rpx;
+}
+
+.chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 16rpx;
+}
+
+.chip {
+    padding: 14rpx 32rpx;
+    margin: 0 16rpx 16rpx 0;
+    font-size: 26rpx;
+    color: #5a6475;
+    background: #f4f6fb;
+    border-radius: 999rpx;
+}
+
+.chip-active {
+    color: #ff7a59;
+    background: #fff1ec;
+    font-weight: 600;
+}
+
+.title-row {
+    display: flex;
+    align-items: center;
+    margin-top: 16rpx;
+}
+
+.title-input {
+    flex: 1;
+    margin-top: 0;
+}
+
+.pick-btn {
+    flex-shrink: 0;
+    margin-left: 16rpx;
+    padding: 22rpx 24rpx;
+    font-size: 24rpx;
+    color: #3b6ef5;
+    background: #e8efff;
+    border-radius: 18rpx;
+}
+
+.save-recipe {
+    display: flex;
+    align-items: center;
+    margin-top: 20rpx;
+}
+
+.checkbox {
+    width: 32rpx;
+    height: 32rpx;
+    margin-right: 14rpx;
+    border: 3rpx solid #c9d0dc;
+    border-radius: 8rpx;
+}
+
+.checkbox-on {
+    background: #ff7a59;
+    border-color: #ff7a59;
+}
+
+.save-recipe-text {
+    font-size: 24rpx;
+    color: #5a6475;
+}
+
+.btn-primary {
+    margin-top: 40rpx;
+    height: 88rpx;
+    line-height: 88rpx;
+    font-size: 30rpx;
+    font-weight: 600;
+    color: #ffffff;
+    background: #ff7a59;
+    border-radius: 20rpx;
+}
+
+.btn-danger {
+    margin-top: 20rpx;
+    height: 80rpx;
+    line-height: 80rpx;
+    font-size: 28rpx;
+    color: #e5484d;
+    background: #fdecec;
+    border-radius: 20rpx;
+}
+
+.btn-primary::after,
+.btn-danger::after {
+    border: none;
+}
+
+.error-text {
+    display: block;
+    margin-top: 24rpx;
+    font-size: 26rpx;
+    color: #e5484d;
+}
+
+/* 弹层 */
+.mask {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 100;
+    display: flex;
+    align-items: flex-end;
+    background: rgba(31, 35, 41, 0.45);
+}
+
+.sheet {
+    width: 100%;
+    max-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 40rpx;
+    background: #ffffff;
+    border-radius: 32rpx 32rpx 0 0;
+}
+
+.sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 32rpx 32rpx 16rpx;
+}
+
+.sheet-title {
+    font-size: 32rpx;
+    font-weight: 700;
+    color: #1f2329;
+}
+
+.sheet-close {
+    font-size: 26rpx;
+    color: #8a94a6;
+}
+
+.sheet-tabs {
+    display: flex;
+    padding: 0 32rpx 16rpx;
+}
+
+.sheet-tab {
+    padding: 12rpx 32rpx;
+    margin-right: 16rpx;
+    font-size: 26rpx;
+    color: #5a6475;
+    background: #f4f6fb;
+    border-radius: 999rpx;
+}
+
+.sheet-tab-active {
+    color: #ffffff;
+    background: #ff7a59;
+    font-weight: 600;
+}
+
+.sheet-list {
+    flex: 1;
+    max-height: 50vh;
+    padding: 0 32rpx;
+}
+
+.sheet-empty {
+    padding: 48rpx 0;
+    text-align: center;
+    font-size: 26rpx;
+    line-height: 1.7;
+    color: #8a94a6;
+}
+
+.pick-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24rpx 0;
+    border-bottom: 2rpx solid #f2f4f8;
+}
+
+.pick-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.pick-title {
+    display: block;
+    font-size: 28rpx;
+    color: #1f2329;
+}
+
+.pick-meta {
+    display: block;
+    margin-top: 6rpx;
+    font-size: 22rpx;
+    color: #8a94a6;
+}
+
+.pick-tag {
+    flex-shrink: 0;
+    margin-left: 16rpx;
+    padding: 6rpx 18rpx;
+    font-size: 22rpx;
+    color: #17a673;
+    background: #e6f7f0;
+    border-radius: 999rpx;
+}

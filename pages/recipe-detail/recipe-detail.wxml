@@ -1,0 +1,62 @@
+<view class="page">
+    <view wx:if="{{authState === 'checking'}}" class="card state-card">
+        <text class="state-text">加载中…</text>
+    </view>
+
+    <view wx:elif="{{authState === 'signed-out'}}" class="card state-card">
+        <text class="state-title">请先登录</text>
+        <button class="btn-primary" bindtap="goLogin">去登录</button>
+    </view>
+
+    <view wx:elif="{{loading}}" class="card state-card">
+        <text class="state-text">加载中…</text>
+    </view>
+
+    <view wx:elif="{{error}}" class="card state-card">
+        <text class="state-title">{{error}}</text>
+        <button class="btn-primary" bindtap="onRetry">重试</button>
+    </view>
+
+    <block wx:elif="{{recipe}}">
+        <view class="head-card">
+            <text class="head-title">{{recipe.title}}</text>
+            <view class="head-tags">
+                <text class="head-tag" wx:if="{{recipe.category}}">{{recipe.category}}</text>
+                <text class="head-tag" wx:if="{{recipe.min_month !== null && recipe.min_month !== undefined}}">
+                    {{recipe.min_month}}-{{recipe.max_month}} 月龄
+                </text>
+                <text class="head-tag" wx:if="{{recipe.duration_min}}">{{recipe.duration_min}} 分钟</text>
+                <text class="head-tag head-tag-fit" wx:if="{{fits && months !== null}}">当前适龄</text>
+            </view>
+        </view>
+
+        <view class="card" wx:if="{{ingredientLines.length > 0}}">
+            <text class="card-title">食材</text>
+            <view class="line-item" wx:for="{{ingredientLines}}" wx:key="*this">
+                <view class="line-dot"></view>
+                <text class="line-text">{{item}}</text>
+            </view>
+        </view>
+
+        <view class="card" wx:if="{{stepLines.length > 0}}">
+            <text class="card-title">制作方法</text>
+            <view class="step-item" wx:for="{{stepLines}}" wx:key="index">
+                <text class="step-index">{{index + 1}}</text>
+                <text class="step-text">{{item}}</text>
+            </view>
+        </view>
+
+        <view class="card" wx:if="{{recipe.tips}}">
+            <text class="card-title">小贴士</text>
+            <text class="tips-text">{{recipe.tips}}</text>
+        </view>
+
+        <view class="card" wx:if="{{!recipe.ingredients && !recipe.steps}}">
+            <text class="card-title">还没有写做法</text>
+            <text class="tips-text">这个食谱只有菜名。补充食材和步骤后，记录里点「做法」就能直接看到制作方法。</text>
+        </view>
+
+        <button class="btn-primary" bindtap="goUse">记到今天的辅食里</button>
+        <button wx:if="{{!isBuiltin}}" class="btn-secondary" bindtap="goEdit">编辑食谱</button>
+    </block>
+</view>

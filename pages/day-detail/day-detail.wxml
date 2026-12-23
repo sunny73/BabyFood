@@ -1,0 +1,95 @@
+<view class="page">
+    <view wx:if="{{authState === 'checking'}}" class="card state-card">
+        <text class="state-text">加载中…</text>
+    </view>
+
+    <view wx:elif="{{authState === 'signed-out'}}" class="card state-card">
+        <text class="state-title">请先登录</text>
+        <button class="btn-primary" bindtap="goLogin">去登录</button>
+    </view>
+
+    <block wx:else>
+        <view class="head-card">
+            <text class="head-date">{{dateLabel}}</text>
+            <text class="head-age" wx:if="{{baby}}">{{baby.name}} · {{ageText}}</text>
+            <text class="head-age" wx:else>还没有添加宝宝档案</text>
+        </view>
+
+        <!-- 当天建议 -->
+        <view class="card" wx:if="{{stage}}">
+            <text class="card-title">这一天的月龄建议</text>
+            <text class="advice-headline">{{daily.headline}}</text>
+            <view class="advice-item" wx:for="{{daily.items}}" wx:key="*this">
+                <view class="advice-dot"></view>
+                <text class="advice-text">{{item}}</text>
+            </view>
+            <view class="advice-meta">
+                <text class="meta-item">质地：{{stage.texture}}</text>
+                <text class="meta-item">辅食：{{stage.mealsPerDay}}</text>
+                <text class="meta-item">奶量：{{stage.milkPerDay}}</text>
+            </view>
+            <view class="link-row" bindtap="goAdvice">
+                <text class="link-text">查看 {{stage.title}} 完整建议</text>
+                <text class="link-arrow">›</text>
+            </view>
+        </view>
+
+        <!-- 记录 -->
+        <view class="card">
+            <text class="card-title">这一天吃了什么</text>
+
+            <!-- 这一天吃了什么肉 -->
+            <view class="meat-row" wx:if="{{meatSummary.length > 0}}">
+                <text class="meat-row-label">肉类</text>
+                <view class="meat-chips">
+                    <view class="meat-chip" wx:for="{{meatSummary}}" wx:key="label">
+                        <text class="meat-chip-name">{{item.label}}</text>
+                        <text class="meat-chip-count">{{item.count}}</text>
+                    </view>
+                </view>
+            </view>
+
+            <view wx:if="{{loading}}" class="inline-state">加载中…</view>
+
+            <view wx:elif="{{error}}" class="inline-error">
+                <text class="error-text">{{error}}</text>
+                <view class="retry" bindtap="onRetry">重试</view>
+            </view>
+
+            <block wx:else>
+                <view class="meal-group" wx:for="{{mealGroups}}" wx:for-item="group" wx:key="type">
+                    <view class="meal-head">
+                        <text class="meal-name">{{group.type}}</text>
+                        <view class="meal-add" data-meal="{{group.type}}" bindtap="goAddLog">+ 添加</view>
+                    </view>
+                    <view wx:if="{{group.items.length === 0}}" class="meal-empty">没记录</view>
+                    <view
+                        class="log-item"
+                        wx:for="{{group.items}}"
+                        wx:for-item="log"
+                        wx:key="id"
+                        data-id="{{log.id}}"
+                        bindtap="goEditLog"
+                    >
+                        <view class="log-main">
+                            <text class="log-title">{{log.title}}</text>
+                            <text class="log-sub" wx:if="{{log.amount || log.reaction}}">
+                                {{log.amount}}{{log.amount && log.reaction ? ' · ' : ''}}{{log.reaction}}
+                            </text>
+                            <text class="log-note" wx:if="{{log.note}}">{{log.note}}</text>
+                            <view class="log-meats" wx:if="{{log.meats.length > 0}}">
+                                <text class="log-meat" wx:for="{{log.meats}}" wx:for-item="one" wx:key="label">{{one.label}}</text>
+                            </view>
+                        </view>
+                        <view
+                            class="log-recipe"
+                            wx:if="{{log.recipe_id}}"
+                            data-id="{{log.recipe_id}}"
+                            catchtap="goRecipe"
+                        >做法</view>
+                    </view>
+                </view>
+            </block>
+        </view>
+    </block>
+</view>

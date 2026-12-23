@@ -1,0 +1,165 @@
+.page {
+    padding: 32rpx 32rpx 64rpx;
+}
+
+.card {
+    padding: 40rpx 32rpx;
+    background: #ffffff;
+    border-radius: 28rpx;
+    box-shadow: 0 8rpx 28rpx rgba(31, 35, 41, 0.06);
+}
+
+.state-card {
+    text-align: center;
+}
+
+.state-text {
+    font-size: 28rpx;
+    color: #8a94a6;
+}
+
+.card-title {
+    display: block;
+    font-size: 34rpx;
+    font-weight: 700;
+    color: #1f2329;
+}
+
+.card-desc {
+    display: block;
+    margin-top: 14rpx;
+    font-size: 26rpx;
+    line-height: 1.7;
+    color: #5a6475;
+}
+
+.field-label {
+    display: block;
+    margin-top: 36rpx;
+    font-size: 26rpx;
+    font-weight: 600;
+    color: #1f2329;
+}
+
+.field-input {
+    height: 84rpx;
+    padding: 0 24rpx;
+    margin-top: 16rpx;
+    font-size: 28rpx;
+    color: #1f2329;
+    background: #f4f6fb;
+    border-radius: 18rpx;
+}
+
+.btn-primary {
+    margin-top: 28rpx;
+    height: 88rpx;
+    line-height: 88rpx;
+    font-size: 30rpx;
+    font-weight: 600;
+    color: #ffffff;
+    background: #ff7a59;
+    border-radius: 20rpx;
+}
+
+.btn-secondary {
+    margin-top: 28rpx;
+    height: 88rpx;
+    line-height: 88rpx;
+    font-size: 30rpx;
+    font-weight: 600;
+    color: #ff7a59;
+    background: #fff1ec;
+    border-radius: 20rpx;
+}
+
+.btn-ghost {
+    margin-top: 32rpx;
+    height: 80rpx;
+    line-height: 80rpx;
+    font-size: 28rpx;
+    color: #5a6475;
+    background: transparent;
+}
+
+.btn-primary::after,
+.btn-secondary::after,
+.btn-ghost::after {
+    border: none;
+}
+
+.split {
+    height: 2rpx;
+    margin: 40rpx 0 8rpx;
+    background: #eef1f6;
+}
+
+.code-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 32rpx;
+    padding: 28rpx 28rpx;
+    background: #fff6f2;
+    border: 2rpx dashed #ffb59d;
+    border-radius: 20rpx;
+}
+
+.code-text {
+    font-size: 48rpx;
+    font-weight: 700;
+    letter-spacing: 8rpx;
+    color: #ff7a59;
+}
+
+.code-copy {
+    padding: 12rpx 28rpx;
+    font-size: 26rpx;
+    color: #ffffff;
+    background: #ff7a59;
+    border-radius: 999rpx;
+}
+
+.member-list {
+    margin-top: 32rpx;
+}
+
+.member-item {
+    display: flex;
+    align-items: center;
+    padding: 20rpx 0;
+    border-bottom: 2rpx solid #f2f4f8;
+}
+
+.member-item:last-child {
+    border-bottom: none;
+}
+
+.member-dot {
+    width: 16rpx;
+    height: 16rpx;
+    margin-right: 16rpx;
+    background: #ffb59d;
+    border-radius: 50%;
+}
+
+.member-name {
+    flex: 1;
+    font-size: 28rpx;
+    color: #1f2329;
+}
+
+.member-tag {
+    padding: 4rpx 16rpx;
+    font-size: 22rpx;
+    color: #ff7a59;
+    background: #fff1ec;
+    border-radius: 999rpx;
+}
+
+.error-text {
+    display: block;
+    margin-top: 24rpx;
+    font-size: 26rpx;
+    color: #e5484d;
+}

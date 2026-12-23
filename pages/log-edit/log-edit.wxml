@@ -1,0 +1,135 @@
+<view class="page">
+    <view wx:if="{{authState === 'checking'}}" class="card state-card">
+        <text class="state-text">加载中…</text>
+    </view>
+
+    <view wx:elif="{{authState === 'signed-out'}}" class="card state-card">
+        <text class="state-title">请先登录</text>
+        <button class="btn-primary" bindtap="goLogin">去登录</button>
+    </view>
+
+    <view wx:else class="card">
+        <text class="card-title">{{isEdit ? '编辑这一餐' : '记一餐'}}</text>
+
+        <text class="field-label">日期</text>
+        <picker mode="date" value="{{logDate}}" end="{{today}}" bindchange="onDateChange">
+            <view class="field-picker">
+                <text class="picker-value">{{logDate}}</text>
+            </view>
+        </picker>
+
+        <text class="field-label">餐次</text>
+        <view class="chip-row">
+            <view
+                class="chip {{mealType === item ? 'chip-active' : ''}}"
+                wx:for="{{mealTypes}}"
+                wx:key="*this"
+                data-value="{{item}}"
+                bindtap="onMealTap"
+            >{{item}}</view>
+        </view>
+
+        <text class="field-label">吃了什么</text>
+        <view class="title-row">
+            <input
+                class="field-input title-input"
+                placeholder="例如：南瓜泥、牛肉粥"
+                value="{{title}}"
+                bindinput="onTitleInput"
+                maxlength="40"
+            />
+            <view class="pick-btn" bindtap="openPicker">从食谱库选</view>
+        </view>
+
+        <view class="save-recipe" wx:if="{{!recipeId && title}}" bindtap="onToggleSaveAsRecipe">
+            <view class="checkbox {{saveAsRecipe ? 'checkbox-on' : ''}}"></view>
+            <text class="save-recipe-text">顺手把这个菜名存进家庭食谱库</text>
+        </view>
+
+        <text class="field-label">吃了多少</text>
+        <input class="field-input" placeholder="例如：半碗、5 勺、吃光了" value="{{amount}}" bindinput="onAmountInput" maxlength="30" />
+
+        <text class="field-label">接受度</text>
+        <view class="chip-row">
+            <view
+                class="chip {{reaction === item ? 'chip-active' : ''}}"
+                wx:for="{{reactions}}"
+                wx:key="*this"
+                data-value="{{item}}"
+                bindtap="onReactionTap"
+            >{{item}}</view>
+        </view>
+
+        <text class="field-label">备注</text>
+        <textarea class="field-textarea" placeholder="例如：第一次吃，起了两个小红点" value="{{note}}" bindinput="onNoteInput" maxlength="200" />
+
+        <button class="btn-primary" loading="{{saving}}" disabled="{{saving}}" bindtap="onSave">保存</button>
+        <button wx:if="{{isEdit}}" class="btn-danger" loading="{{deleting}}" disabled="{{deleting}}" bindtap="onDelete">删除这条记录</button>
+
+        <text wx:if="{{error}}" class="error-text">{{error}}</text>
+    </view>
+
+    <!-- 食谱选择弹层 -->
+    <view class="mask" wx:if="{{showPicker}}" bindtap="closePicker">
+        <view class="sheet" catchtap="noop">
+            <view class="sheet-head">
+                <text class="sheet-title">选择食谱</text>
+                <view class="sheet-close" bindtap="closePicker">关闭</view>
+            </view>
+
+            <view class="sheet-tabs">
+                <view
+                    class="sheet-tab {{pickerTab === 'builtin' ? 'sheet-tab-active' : ''}}"
+                    data-tab="builtin"
+                    bindtap="onPickerTab"
+                >内置食谱</view>
+                <view
+                    class="sheet-tab {{pickerTab === 'custom' ? 'sheet-tab-active' : ''}}"
+                    data-tab="custom"
+                    bindtap="onPickerTab"
+                >我的食谱</view>
+            </view>
+
+            <scroll-view class="sheet-list" scroll-y>
+                <block wx:if="{{pickerTab === 'builtin'}}">
+                    <view
+                        class="pick-item"
+                        wx:for="{{builtinRecipes}}"
+                        wx:key="id"
+                        data-id="{{item.id}}"
+                        data-title="{{item.title}}"
+                        data-source="builtin"
+                        bindtap="onPickRecipe"
+                    >
+                        <view class="pick-main">
+                            <text class="pick-title">{{item.title}}</text>
+                            <text class="pick-meta">{{item.category}} · {{item.min_month}}-{{item.max_month}} 月龄</text>
+                        </view>
+                        <text class="pick-tag" wx:if="{{item.fits}}">适龄</text>
+                    </view>
+                </block>
+                <block wx:else>
+                    <view wx:if="{{customRecipes.length === 0}}" class="sheet-empty">
+                        还没有自建食谱。记录时勾选「存进家庭食谱库」就会出现在这里。
+                    </view>
+                    <view
+                        class="pick-item"
+                        wx:for="{{customRecipes}}"
+                        wx:key="id"
+                        data-id="{{item.id}}"
+                        data-title="{{item.title}}"
+                        data-source="custom"
+                        bindtap="onPickRecipe"
+                    >
+                        <view class="pick-main">
+                            <text class="pick-title">{{item.title}}</text>
+                            <text class="pick-meta" wx:if="{{item.min_month !== null}}">{{item.min_month}}-{{item.max_month}} 月龄</text>
+                            <text class="pick-meta" wx:else>{{item.category || '自建'}}</text>
+                        </view>
+                        <text class="pick-tag" wx:if="{{item.fits}}">适龄</text>
+                    </view>
+                </block>
+            </scroll-view>
+        </view>
+    </view>
+</view>

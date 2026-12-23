@@ -1,0 +1,88 @@
+<view class="page">
+    <view wx:if="{{authState === 'checking'}}" class="card state-card">
+        <text class="state-text">加载中…</text>
+    </view>
+
+    <view wx:elif="{{authState === 'signed-out'}}" class="card state-card">
+        <text class="state-title">请先登录</text>
+        <button class="btn-primary" bindtap="goLogin">去登录</button>
+    </view>
+
+    <block wx:else>
+        <view class="head-card" wx:if="{{baby}}" bindtap="goBaby">
+            <text class="head-name">{{baby.name}}</text>
+            <text class="head-age">{{ageText}}</text>
+        </view>
+        <view class="head-card" wx:else bindtap="goBaby">
+            <text class="head-name">还没有宝宝档案</text>
+            <text class="head-age">点这里填写出生日期，建议会按月龄给出</text>
+        </view>
+
+        <!-- 阶段切换 -->
+        <scroll-view class="stage-scroll" scroll-x>
+            <view class="stage-row">
+                <view
+                    class="stage-chip {{activeKey === item.key ? 'stage-chip-active' : ''}}"
+                    wx:for="{{stages}}"
+                    wx:key="key"
+                    data-key="{{item.key}}"
+                    bindtap="onStageTap"
+                >
+                    {{item.minMonth === 0 ? '6月龄前' : (item.minMonth === item.maxMonth ? item.minMonth + '月龄' : item.minMonth + '-' + item.maxMonth + '月龄')}}
+                </view>
+            </view>
+        </scroll-view>
+
+        <block wx:if="{{active}}">
+            <view class="card">
+                <view class="card-head">
+                    <text class="card-title">{{active.title}}</text>
+                    <text class="tag-current" wx:if="{{isCurrent}}">当前月龄</text>
+                </view>
+                <text class="summary">{{active.summary}}</text>
+
+                <view class="meta-grid">
+                    <view class="meta-box">
+                        <text class="meta-label">食物质地</text>
+                        <text class="meta-value">{{active.texture}}</text>
+                    </view>
+                    <view class="meta-box">
+                        <text class="meta-label">辅食次数</text>
+                        <text class="meta-value">{{active.mealsPerDay}}</text>
+                    </view>
+                    <view class="meta-box">
+                        <text class="meta-label">每日奶量</text>
+                        <text class="meta-value">{{active.milkPerDay}}</text>
+                    </view>
+                </view>
+            </view>
+
+            <view class="card">
+                <text class="card-title">要点</text>
+                <view class="line-item" wx:for="{{active.points}}" wx:key="*this">
+                    <view class="line-dot"></view>
+                    <text class="line-text">{{item}}</text>
+                </view>
+            </view>
+
+            <view class="card" wx:if="{{active.tryFoods.length > 0}}">
+                <text class="card-title">这个阶段可以尝试</text>
+                <view class="food-wrap">
+                    <text class="food-chip" wx:for="{{active.tryFoods}}" wx:key="*this">{{item}}</text>
+                </view>
+            </view>
+
+            <view class="card">
+                <text class="card-title">这个阶段要避免</text>
+                <view class="line-item line-item-warn" wx:for="{{active.avoid}}" wx:key="*this">
+                    <view class="line-dot line-dot-warn"></view>
+                    <text class="line-text">{{item}}</text>
+                </view>
+            </view>
+
+            <view class="disclaimer">
+                以上内容参考中国营养学会《7～24 月龄婴幼儿喂养指南》与 WHO 辅食添加建议整理，仅作日常参考。过敏、早产、生长异常等情况请遵医嘱。
+            </view>
+        </block>
+    </block>
+</view>

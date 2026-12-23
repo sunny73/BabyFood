@@ -1,0 +1,76 @@
+<view class="page">
+    <view wx:if="{{authState === 'checking'}}" class="card state-card">
+        <text class="state-text">加载中…</text>
+    </view>
+
+    <view wx:elif="{{authState === 'signed-out'}}" class="card state-card">
+        <text class="state-title">登录后查看食谱库</text>
+        <button class="btn-primary" bindtap="goLogin">去登录</button>
+    </view>
+
+    <view wx:elif="{{!hasFamily}}" class="card state-card">
+        <text class="state-title">先建立一个家庭</text>
+        <button class="btn-primary" bindtap="goFamily">去设置</button>
+    </view>
+
+    <block wx:else>
+        <view class="toolbar">
+            <view class="seg">
+                <view class="seg-item {{tab === 'all' ? 'seg-active' : ''}}" data-tab="all" bindtap="onTab">全部</view>
+                <view class="seg-item {{tab === 'builtin' ? 'seg-active' : ''}}" data-tab="builtin" bindtap="onTab">内置</view>
+                <view class="seg-item {{tab === 'custom' ? 'seg-active' : ''}}" data-tab="custom" bindtap="onTab">我的</view>
+            </view>
+            <view class="fit-btn {{onlyFit ? 'fit-on' : ''}}" wx:if="{{months !== null}}" bindtap="onToggleFit">
+                只看 {{months}} 月龄适龄
+            </view>
+        </view>
+
+        <scroll-view class="cat-scroll" scroll-x>
+            <view class="cat-row">
+                <view
+                    class="cat {{category === item ? 'cat-active' : ''}}"
+                    wx:for="{{categories}}"
+                    wx:key="*this"
+                    data-value="{{item}}"
+                    bindtap="onCategoryTap"
+                >{{item}}</view>
+            </view>
+        </scroll-view>
+
+        <view wx:if="{{loading}}" class="card inline-state">加载中…</view>
+
+        <view wx:elif="{{error}}" class="card inline-error">
+            <text class="error-text">{{error}}</text>
+            <view class="retry" bindtap="onRetry">重试</view>
+        </view>
+
+        <block wx:else>
+            <view wx:if="{{filtered.length === 0}}" class="card empty-card">
+                <text class="empty-text">没有符合条件的食谱，换个筛选试试。</text>
+            </view>
+
+            <view
+                class="recipe-item"
+                wx:for="{{filtered}}"
+                wx:key="key"
+                data-id="{{item.id}}"
+                data-builtin="{{item.builtin}}"
+                bindtap="goDetail"
+            >
+                <view class="recipe-main">
+                    <text class="recipe-title">{{item.title}}</text>
+                    <text class="recipe-meta">
+                        {{item.category}} · {{item.monthLabel}}{{item.duration_min ? ' · ' + item.duration_min + ' 分钟' : ''}}
+                    </text>
+                </view>
+                <view class="recipe-right">
+                    <text class="tag-fit" wx:if="{{item.fits}}">适龄</text>
+                    <text class="tag-own" wx:elif="{{!item.builtin}}">自建</text>
+                    <text class="tag-gap" wx:else>未写做法</text>
+                </view>
+            </view>
+        </block>
+
+        <view class="fab" bindtap="goCreate">+ 新建食谱</view>
+    </block>
+</view>

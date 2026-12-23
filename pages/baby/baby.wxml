@@ -1,0 +1,50 @@
+<view class="page">
+    <view wx:if="{{authState === 'checking'}}" class="card state-card">
+        <text class="state-text">加载中…</text>
+    </view>
+
+    <view wx:else class="card">
+        <text class="card-title">{{isEdit ? '编辑宝宝档案' : '添加宝宝'}}</text>
+        <text class="card-desc">出生日期用来计算月龄，辅食建议会按月龄给出。</text>
+
+        <text class="field-label">小名</text>
+        <input class="field-input" placeholder="例如：小满" value="{{name}}" bindinput="onNameInput" maxlength="20" />
+
+        <text class="field-label">出生日期</text>
+        <picker mode="date" value="{{birthday}}" end="{{today}}" bindchange="onBirthdayChange">
+            <view class="field-picker">
+                <text class="{{birthday ? 'picker-value' : 'picker-placeholder'}}">{{birthday || '选择出生日期'}}</text>
+            </view>
+        </picker>
+
+        <text class="field-label">性别</text>
+        <view class="chip-row">
+            <view
+                class="chip {{gender === 'boy' ? 'chip-active' : ''}}"
+                data-value="boy"
+                bindtap="onGenderTap"
+            >男宝</view>
+            <view
+                class="chip {{gender === 'girl' ? 'chip-active' : ''}}"
+                data-value="girl"
+                bindtap="onGenderTap"
+            >女宝</view>
+            <view
+                class="chip {{gender === '' ? 'chip-active' : ''}}"
+                data-value=""
+                bindtap="onGenderTap"
+            >不填</view>
+        </view>
+
+        <text class="field-label">已知过敏食材</text>
+        <input class="field-input" placeholder="例如：鸡蛋、虾（没有就留空）" value="{{allergies}}" bindinput="onAllergiesInput" maxlength="100" />
+
+        <text class="field-label">备注</text>
+        <textarea class="field-textarea" placeholder="例如：早产、医生叮嘱等" value="{{note}}" bindinput="onNoteInput" maxlength="200" />
+
+        <button class="btn-primary" loading="{{saving}}" disabled="{{saving}}" bindtap="onSave">保存</button>
+        <button wx:if="{{isEdit}}" class="btn-danger" loading="{{deleting}}" disabled="{{deleting}}" bindtap="onDelete">删除档案</button>
+
+        <text wx:if="{{error}}" class="error-text">{{error}}</text>
+    </view>
+</view>

@@ -1,0 +1,51 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/calendar/calendar",
+    "pages/summary/summary",
+    "pages/recipes/recipes",
+    "pages/profile/profile",
+    "pages/login/login",
+    "pages/family/family",
+    "pages/baby/baby",
+    "pages/advice/advice",
+    "pages/day-detail/day-detail",
+    "pages/log-edit/log-edit",
+    "pages/recipe-detail/recipe-detail",
+    "pages/recipe-edit/recipe-edit"
+  ],
+  "window": {
+    "navigationBarTitleText": "宝宝辅食记",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f7fa",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#8a94a6",
+    "selectedColor": "#ff7a59",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "今日"
+      },
+      {
+        "pagePath": "pages/calendar/calendar",
+        "text": "日历"
+      },
+      {
+        "pagePath": "pages/recipes/recipes",
+        "text": "食谱"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

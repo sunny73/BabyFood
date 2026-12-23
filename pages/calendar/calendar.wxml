@@ -1,0 +1,146 @@
+<view class="page">
+    <view wx:if="{{authState === 'checking'}}" class="card state-card">
+        <text class="state-text">加载中…</text>
+    </view>
+
+    <view wx:elif="{{authState === 'signed-out'}}" class="card state-card">
+        <text class="state-title">登录后查看日历</text>
+        <button class="btn-primary" bindtap="goLogin">去登录</button>
+    </view>
+
+    <view wx:elif="{{!hasFamily}}" class="card state-card">
+        <text class="state-title">先建立一个家庭</text>
+        <button class="btn-primary" bindtap="goFamily">去设置</button>
+    </view>
+
+    <block wx:else>
+        <!-- 视图切换 -->
+        <view class="toolbar">
+            <view class="seg">
+                <view
+                    class="seg-item {{view === 'week' ? 'seg-active' : ''}}"
+                    data-view="week"
+                    bindtap="onSwitchView"
+                >周视图</view>
+                <view
+                    class="seg-item {{view === 'month' ? 'seg-active' : ''}}"
+                    data-view="month"
+                    bindtap="onSwitchView"
+                >月历</view>
+            </view>
+            <view class="today-btn" bindtap="onToday">回到今天</view>
+        </view>
+
+        <!-- 区间导航 -->
+        <view class="nav">
+            <view class="nav-btn" bindtap="onPrev">‹</view>
+            <text class="nav-title">{{rangeTitle}}</text>
+            <view class="nav-btn" bindtap="onNext">›</view>
+        </view>
+
+        <!-- 全景：这段时间吃了什么肉 -->
+        <view class="card meat-card" wx:if="{{!loading && !error}}">
+            <view class="card-head">
+                <text class="card-title">这段时间吃了什么肉</text>
+                <text class="meat-total" wx:if="{{meatTotal > 0}}">共 {{meatTotal}} 餐</text>
+            </view>
+            <view wx:if="{{meatSummary.length === 0}}" class="meat-empty">
+                这段时间还没有肉类记录
+            </view>
+            <view wx:else class="meat-chips">
+                <view class="meat-chip" wx:for="{{meatSummary}}" wx:key="label">
+                    <text class="meat-chip-name">{{item.label}}</text>
+                    <text class="meat-chip-count">{{item.count}}</text>
+                </view>
+            </view>
+        </view>
+
+        <view wx:if="{{loading}}" class="card inline-state">加载中…</view>
+
+        <view wx:elif="{{error}}" class="card inline-error">
+            <text class="error-text">{{error}}</text>
+            <view class="retry" bindtap="onRetry">重试</view>
+        </view>
+
+        <block wx:else>
+            <!-- 日期卡片：周视图一列大卡片，月视图两列卡片 -->
+            <view class="day-grid {{view === 'month' ? 'day-grid-month' : 'day-grid-week'}}">
+                <view
+                    wx:for="{{days}}"
+                    wx:key="date"
+                    class="day-card {{item.date === selected ? 'day-card-selected' : ''}} {{item.isToday ? 'day-card-today' : ''}} {{item.isFuture ? 'day-card-future' : ''}}"
+                    data-date="{{item.date}}"
+                    bindtap="onDayTap"
+                >
+                    <!-- 左上：星期 / 跨月提示 -->
+                    <view class="day-corner">
+                        <text class="day-weekday">{{item.weekday}}</text>
+                        <text class="day-month" wx:if="{{item.isMonthStart || (view === 'week' && item.day <= 7)}}">{{item.month}}月</text>
+                    </view>
+                    <!-- 右上：这天吃了什么肉，如「牛肉x2」 -->
+                    <view class="day-meat-tags" wx:if="{{item.meatTags.length > 0}}">
+                        <text
+                            class="day-meat-tag"
+                            wx:for="{{item.meatTags}}"
+                            wx:for-item="tag"
+                            wx:key="label"
+                        >{{tag.label}}</text>
+                        <text class="day-meat-more" wx:if="{{item.meatMore > 0}}">+{{item.meatMore}}</text>
+                    </view>
+                    <!-- 顶部居中日期方块 -->
+                    <view class="day-num">{{item.day}}</view>
+                    <!-- 下方直接列出每餐菜名，点胶囊即可编辑 -->
+                    <view class="day-meals" wx:if="{{item.meals.length > 0}}">
+                        <view
+                            class="meal-pill"
+                            wx:for="{{item.meals}}"
+                            wx:for-item="meal"
+                            wx:key="id"
+                            data-id="{{meal.id}}"
+                            catchtap="goEditLog"
+                        >{{meal.title}}</view>
+                        <text class="day-meal-more" wx:if="{{item.mealMore > 0}}">还有 {{item.mealMore}} 餐</text>
+                    </view>
+                    <view class="day-empty" wx:else>未记录</view>
+                </view>
+            </view>
+
+            <!-- 选中日期的记录：每一条都能点进去编辑 -->
+            <view class="card day-card">
+                <view class="card-head">
+                    <text class="card-title">{{selectedLabel}}</text>
+                    <view class="card-actions">
+                        <view class="action-btn" bindtap="goAddLog">+ 记一餐</view>
+                    </view>
+                </view>
+
+                <view wx:if="{{selectedLogs.length === 0}}" class="empty-tip">这一天还没有记录</view>
+
+                <view
+                    class="log-item"
+                    wx:for="{{selectedLogs}}"
+                    wx:key="id"
+                    data-id="{{item.id}}"
+                    bindtap="goEditLog"
+                >
+                    <text class="log-meal">{{item.meal_type}}</text>
+                    <view class="log-main">
+                        <text class="log-title">{{item.title}}</text>
+                        <text class="log-sub" wx:if="{{item.amount || item.reaction}}">
+                            {{item.amount}}{{item.amount && item.reaction ? ' · ' : ''}}{{item.reaction}}
+                        </text>
+                        <view class="log-meats" wx:if="{{item.meats.length > 0}}">
+                            <text class="log-meat" wx:for="{{item.meats}}" wx:for-item="one" wx:key="label">{{one.label}}</text>
+                        </view>
+                    </view>
+                    <text class="log-edit">编辑 ›</text>
+                </view>
+
+                <view class="detail-link" bindtap="goDayDetail">查看当天完整记录与建议 ›</view>
+                <view class="detail-link summary-link" bindtap="goSummary">
+                    看{{view === 'week' ? '本周' : '本月'}}营养总结 ›
+                </view>
+            </view>
+        </block>
+    </block>
+</view>

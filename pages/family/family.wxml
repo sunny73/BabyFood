@@ -1,0 +1,49 @@
+<view class="page">
+    <view wx:if="{{authState === 'checking'}}" class="card state-card">
+        <text class="state-text">加载中…</text>
+    </view>
+
+    <view wx:elif="{{authState === 'signed-out'}}" class="card state-card">
+        <text class="state-text">请先登录</text>
+        <button class="btn-primary" bindtap="goLogin">去登录</button>
+    </view>
+
+    <block wx:else>
+        <view wx:if="{{hasFamily}}" class="card">
+            <text class="card-title">{{family.name}}</text>
+            <text class="card-desc">把这个邀请码发给家人，对方用各自微信登录后在同一页输入，就能一起记录。</text>
+
+            <view class="code-box">
+                <text class="code-text">{{inviteCode}}</text>
+                <view class="code-copy" bindtap="onCopyCode">复制</view>
+            </view>
+
+            <view class="member-list">
+                <view class="member-item" wx:for="{{members}}" wx:key="id">
+                    <view class="member-dot"></view>
+                    <text class="member-name">{{item.owner_name || '家人'}}</text>
+                    <text class="member-tag" wx:if="{{item.owner_id === family.owner_id}}">创建者</text>
+                </view>
+            </view>
+        </view>
+
+        <view wx:else class="card">
+            <text class="card-title">先建立一个家庭</text>
+            <text class="card-desc">你和家人用各自微信登录后，就能看到同一份辅食记录。</text>
+
+            <text class="field-label">方式一：新建家庭</text>
+            <input class="field-input" placeholder="家庭名称，例如「小满家」" value="{{familyName}}" bindinput="onNameInput" />
+            <button class="btn-primary" loading="{{creating}}" disabled="{{creating}}" bindtap="onCreateFamily">新建家庭</button>
+
+            <view class="split"></view>
+
+            <text class="field-label">方式二：加入已有家庭</text>
+            <input class="field-input" placeholder="输入家人给的邀请码" value="{{joinCode}}" bindinput="onCodeInput" />
+            <button class="btn-secondary" loading="{{joining}}" disabled="{{joining}}" bindtap="onJoinFamily">加入家庭</button>
+        </view>
+
+        <text wx:if="{{error}}" class="error-text">{{error}}</text>
+
+        <button wx:if="{{hasFamily}}" class="btn-ghost" bindtap="goHome">回到首页</button>
+    </block>
+</view>

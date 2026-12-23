@@ -1,0 +1,153 @@
+.page {
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: 24rpx 32rpx 64rpx;
+}
+
+.card {
+    box-sizing: border-box;
+    padding: 32rpx;
+    margin-bottom: 24rpx;
+    background: #ffffff;
+    border-radius: 28rpx;
+    box-shadow: 0 8rpx 28rpx rgba(31, 35, 41, 0.06);
+}
+
+.state-card {
+    padding: 72rpx 40rpx;
+    text-align: center;
+}
+
+.state-text {
+    font-size: 28rpx;
+    color: #8a94a6;
+}
+
+.state-title {
+    display: block;
+    font-size: 30rpx;
+    font-weight: 600;
+    color: #1f2329;
+}
+
+.btn-primary {
+    margin-top: 36rpx;
+    height: 88rpx;
+    line-height: 88rpx;
+    font-size: 30rpx;
+    font-weight: 600;
+    color: #ffffff;
+    background: #ff7a59;
+    border-radius: 20rpx;
+}
+
+.btn-secondary {
+    margin-top: 20rpx;
+    height: 80rpx;
+    line-height: 80rpx;
+    font-size: 28rpx;
+    color: #ff7a59;
+    background: #fff1ec;
+    border-radius: 20rpx;
+}
+
+.btn-primary::after,
+.btn-secondary::after {
+    border: none;
+}
+
+.head-card {
+    padding: 36rpx 32rpx;
+    margin-bottom: 24rpx;
+    background: linear-gradient(135deg, #ffb59d, #ff7a59);
+    border-radius: 28rpx;
+}
+
+.head-title {
+    display: block;
+    font-size: 42rpx;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.head-tags {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 20rpx;
+}
+
+.head-tag {
+    padding: 8rpx 20rpx;
+    margin: 0 12rpx 12rpx 0;
+    font-size: 22rpx;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 999rpx;
+}
+
+.head-tag-fit {
+    color: #0f7a55;
+    background: #ffffff;
+    font-weight: 600;
+}
+
+.card-title {
+    display: block;
+    margin-bottom: 20rpx;
+    font-size: 32rpx;
+    font-weight: 700;
+    color: #1f2329;
+}
+
+.line-item {
+    display: flex;
+    margin-bottom: 14rpx;
+}
+
+.line-dot {
+    flex-shrink: 0;
+    width: 10rpx;
+    height: 10rpx;
+    margin: 16rpx 16rpx 0 0;
+    background: #ff7a59;
+    border-radius: 50%;
+}
+
+.line-text {
+    flex: 1;
+    font-size: 28rpx;
+    line-height: 1.7;
+    color: #1f2329;
+}
+
+.step-item {
+    display: flex;
+    margin-bottom: 20rpx;
+}
+
+.step-index {
+    flex-shrink: 0;
+    width: 44rpx;
+    height: 44rpx;
+    margin-right: 20rpx;
+    line-height: 44rpx;
+    text-align: center;
+    font-size: 24rpx;
+    font-weight: 600;
+    color: #ffffff;
+    background: #ff7a59;
+    border-radius: 50%;
+}
+
+.step-text {
+    flex: 1;
+    font-size: 28rpx;
+    line-height: 1.7;
+    color: #1f2329;
+}
+
+.tips-text {
+    font-size: 26rpx;
+    line-height: 1.8;
+    color: #5a6475;
+}

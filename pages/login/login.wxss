@@ -1,0 +1,97 @@
+.page {
+    padding: 48rpx 32rpx 64rpx;
+}
+
+.hero {
+    text-align: center;
+    padding: 40rpx 0 56rpx;
+}
+
+.hero-badge {
+    width: 128rpx;
+    height: 128rpx;
+    margin: 0 auto 28rpx;
+    line-height: 128rpx;
+    font-size: 60rpx;
+    font-weight: 700;
+    color: #ffffff;
+    background: linear-gradient(135deg, #ff9f6b, #ff6f61);
+    border-radius: 40rpx;
+}
+
+.hero-title {
+    display: block;
+    font-size: 44rpx;
+    font-weight: 700;
+    color: #1f2329;
+}
+
+.hero-sub {
+    display: block;
+    margin-top: 14rpx;
+    font-size: 26rpx;
+    color: #8a94a6;
+}
+
+.card {
+    padding: 40rpx 32rpx;
+    background: #ffffff;
+    border-radius: 28rpx;
+    box-shadow: 0 8rpx 28rpx rgba(31, 35, 41, 0.06);
+}
+
+.state-card {
+    text-align: center;
+}
+
+.state-text {
+    font-size: 28rpx;
+    color: #8a94a6;
+}
+
+.card-title {
+    display: block;
+    font-size: 34rpx;
+    font-weight: 700;
+    color: #1f2329;
+}
+
+.card-desc {
+    display: block;
+    margin-top: 14rpx;
+    font-size: 26rpx;
+    line-height: 1.7;
+    color: #5a6475;
+}
+
+.btn-primary {
+    margin-top: 40rpx;
+    height: 92rpx;
+    line-height: 92rpx;
+    font-size: 32rpx;
+    font-weight: 600;
+    color: #ffffff;
+    background: #07c160;
+    border-radius: 20rpx;
+}
+
+.btn-primary::after {
+    border: none;
+}
+
+.divider {
+    margin-top: 36rpx;
+    text-align: center;
+}
+
+.divider-text {
+    font-size: 26rpx;
+    color: #3b6ef5;
+}
+
+.error-text {
+    display: block;
+    margin-top: 24rpx;
+    font-size: 26rpx;
+    color: #e5484d;
+}

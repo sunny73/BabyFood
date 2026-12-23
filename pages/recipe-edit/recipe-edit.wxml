@@ -1,0 +1,65 @@
+<view class="page">
+    <view wx:if="{{authState === 'checking'}}" class="card state-card">
+        <text class="state-text">加载中…</text>
+    </view>
+
+    <view wx:elif="{{authState === 'signed-out'}}" class="card state-card">
+        <text class="state-title">请先登录</text>
+        <button class="btn-primary" bindtap="goLogin">去登录</button>
+    </view>
+
+    <view wx:else class="card">
+        <text class="card-title">{{isEdit ? '编辑食谱' : '新建食谱'}}</text>
+
+        <text class="field-label">食谱名称</text>
+        <input class="field-input" placeholder="例如：番茄牛肉粥" value="{{title}}" bindinput="onTitleInput" maxlength="40" />
+
+        <text class="field-label">分类</text>
+        <view class="chip-row">
+            <view
+                class="chip {{category === item ? 'chip-active' : ''}}"
+                wx:for="{{categories}}"
+                wx:key="*this"
+                data-value="{{item}}"
+                bindtap="onCategoryTap"
+            >{{item}}</view>
+        </view>
+
+        <text class="field-label">适用月龄</text>
+        <view class="month-row">
+            <input class="field-input month-input" type="number" placeholder="起始" value="{{minMonth}}" bindinput="onMinMonthInput" />
+            <text class="month-sep">到</text>
+            <input class="field-input month-input" type="number" placeholder="结束" value="{{maxMonth}}" bindinput="onMaxMonthInput" />
+            <text class="month-unit">月龄</text>
+        </view>
+
+        <text class="field-label">耗时（分钟）</text>
+        <input class="field-input" type="number" placeholder="例如：20" value="{{durationMin}}" bindinput="onDurationInput" />
+
+        <text class="field-label">食材</text>
+        <textarea
+            class="field-textarea"
+            placeholder="每行一种，例如：&#10;牛肉 30 克&#10;番茄 半个"
+            value="{{ingredients}}"
+            bindinput="onIngredientsInput"
+            maxlength="500"
+        />
+
+        <text class="field-label">制作方法</text>
+        <textarea
+            class="field-textarea field-textarea-tall"
+            placeholder="每行一步，例如：&#10;1. 牛肉切末，冷水泡去血水&#10;2. 番茄去皮切碎炒出汁"
+            value="{{steps}}"
+            bindinput="onStepsInput"
+            maxlength="1000"
+        />
+
+        <text class="field-label">小贴士</text>
+        <textarea class="field-textarea" placeholder="可选，例如：1 岁前不加盐" value="{{tips}}" bindinput="onTipsInput" maxlength="300" />
+
+        <button class="btn-primary" loading="{{saving}}" disabled="{{saving}}" bindtap="onSave">保存</button>
+        <button wx:if="{{isEdit}}" class="btn-danger" loading="{{deleting}}" disabled="{{deleting}}" bindtap="onDelete">删除食谱</button>
+
+        <text wx:if="{{error}}" class="error-text">{{error}}</text>
+    </view>
+</view>

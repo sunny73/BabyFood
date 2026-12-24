@@ -1,6 +1,6 @@
 // 宝宝辅食记 —— 记录每天吃了什么，按月龄给出辅食建议。
 try {
-    require('@tencent-ai/workbuddy-analytics').init({ applicationId: '__WORKBUDDY_APPLICATION_ID__' });
+    require('@tencent-ai/workbuddy-analytics').init({ applicationId: 'wbapp_YDP14RYFooRj0pv5pOSUry' });
 } catch (_) {}
 
 const { cloud } = require('./utils/cloud');

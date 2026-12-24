@@ -13,7 +13,7 @@ const dateUtil = require('./date');
 // ───────────────────────── 开关 ─────────────────────────
 // true  = 演示模式（预览界面用，不联网、不登录）
 // false = 正式模式（走微信登录 + 云端数据库）
-const DEMO_MODE = true;
+const DEMO_MODE = false;
 
 const FAMILY_ID = 1;
 const BABY_ID = 1;

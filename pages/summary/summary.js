@@ -6,6 +6,23 @@ const dateUtil = require('../../utils/date');
 const advice = require('../../utils/advice');
 const meat = require('../../utils/meat');
 const nutrition = require('../../utils/nutrition');
+const meals = require('../../utils/meals');
+
+const GROUP_STYLE = {
+    grain: { label: '谷物', icon: '🌾', color: '#5aa9ff' },
+    veg: { label: '蔬菜', icon: '🥦', color: '#4ecb8a' },
+    fruit: { label: '水果', icon: '🍎', color: '#ff7aa2' },
+    protein: { label: '肉类', icon: '🥩', color: '#ff9f43' },
+    soy: { label: '豆制品', icon: '🥛', color: '#f5c451' },
+    dairy: { label: '奶类', icon: '🥛', color: '#8ecae6' },
+};
+
+const SEG_CLASS = {
+    breakfast: 'seg-breakfast',
+    lunch: 'seg-lunch',
+    snack: 'seg-snack',
+    dinner: 'seg-dinner',
+};
 
 Page({
     data: {
@@ -16,6 +33,7 @@ Page({
         anchor: '',
         rangeTitle: '',
         report: null,
+        charts: null,
         loading: false,
         error: '',
     },
@@ -86,10 +104,117 @@ Page({
             ? Math.max(0, Math.min(100, Math.round(report.variety.ratio * 100)))
             : 0;
 
+        const charts = await this.buildCharts(this.data.familyId, result.data || [], from, to, view);
         this.setData({
             rangeTitle: this.titleOf(view, from, to),
             report,
+            charts,
         });
+    },
+
+    // 图表数据：每日餐次堆叠柱、食材分布横条、本期新食材。
+    async buildCharts(familyId, logs, from, to, view) {
+        const buckets = [];
+        if (view === 'week') {
+            for (let i = 0; i < 7; i += 1) {
+                const date = dateUtil.addDays(from, i);
+                buckets.push({
+                    label: '周' + dateUtil.weekdayLabel(date),
+                    match: d => d === date,
+                });
+            }
+        } else {
+            const daysInMonth = dateUtil.parseDate(to).getDate();
+            for (let w = 0; w < 5; w += 1) {
+                const start = w * 7 + 1;
+                const end = Math.min(start + 6, daysInMonth);
+                if (start > daysInMonth) break;
+                buckets.push({
+                    label: '第' + (w + 1) + '周',
+                    match: d => {
+                        const day = parseInt(d.slice(8, 10), 10);
+                        return day >= start && day <= end;
+                    },
+                });
+            }
+        }
+        let maxTotal = 1;
+        const cols = buckets.map(bucket => {
+            const counts = {};
+            let total = 0;
+            meals.MEALS.forEach(meal => { counts[meal.type] = 0; });
+            logs.forEach(item => {
+                if (bucket.match(item.log_date)) {
+                    counts[item.meal_type] = (counts[item.meal_type] || 0) + 1;
+                    total += 1;
+                }
+            });
+            if (total > maxTotal) maxTotal = total;
+            return {
+                label: bucket.label,
+                total,
+                segs: meals.MEALS.map(meal => {
+                    const h = Math.round((counts[meal.type] / maxTotal) * 100);
+                    return {
+                        cls: SEG_CLASS[meal.theme],
+                        h: h > 0 ? Math.max(6, h) : 0,
+                    };
+                }),
+            };
+        });
+
+        // 食材分布：按类别统计出现次数
+        const groupCounts = {};
+        let groupTotal = 0;
+        logs.forEach(item => {
+            nutrition.foodsOfLog(item, this.recipeMap).forEach(food => {
+                groupCounts[food.group] = (groupCounts[food.group] || 0) + 1;
+                groupTotal += 1;
+            });
+        });
+        const distribution = Object.keys(groupCounts)
+            .map(key => {
+                const style = GROUP_STYLE[key] || { label: nutrition.GROUP_LABEL[key] || key, icon: '🍽️', color: '#8a94a6' };
+                return {
+                    key,
+                    label: style.label,
+                    icon: style.icon,
+                    color: style.color,
+                    count: groupCounts[key],
+                    pct: groupTotal > 0 ? Math.round((groupCounts[key] / groupTotal) * 100) : 0,
+                };
+            })
+            .sort((a, b) => b.count - a.count);
+
+        // 本期新食材：与上一周期对比
+        const currentFoods = {};
+        logs.forEach(item => {
+            nutrition.foodsOfLog(item, this.recipeMap).forEach(food => { currentFoods[food.name] = true; });
+        });
+        const prevFrom = view === 'week'
+            ? dateUtil.addDays(from, -7)
+            : (() => {
+                const date = dateUtil.parseDate(from);
+                date.setMonth(date.getMonth() - 1);
+                return dateUtil.formatDate(date);
+            })();
+        const prevTo = dateUtil.addDays(from, -1);
+        const prevLogs = await store.listLogsInRange(familyId, prevFrom, prevTo);
+        const prevFoods = {};
+        (prevLogs.error ? [] : (prevLogs.data || [])).forEach(item => {
+            nutrition.foodsOfLog(item, this.recipeMap).forEach(food => { prevFoods[food.name] = true; });
+        });
+        const newFoods = Object.keys(currentFoods)
+            .filter(name => !prevFoods[name])
+            .slice(0, 6)
+            .map(name => ({ name, icon: meals.foodIcon(name), iconBg: meals.iconBg(name) }));
+
+        return {
+            cols,
+            distribution,
+            newFoods,
+            newFoodTitle: view === 'week' ? '本周新食材' : '本月新食材',
+        };
     },
 
     titleOf(view, from, to) {

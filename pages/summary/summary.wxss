@@ -1,7 +1,8 @@
 .page {
     box-sizing: border-box;
     min-height: 100vh;
-    padding: 24rpx 32rpx 64rpx;
+    padding: 24rpx 28rpx 64rpx;
+    background: linear-gradient(180deg, #f3f0ff 0%, #f8f8fc 260rpx, #f8f8fc 100%);
 }
 
 .card {
@@ -27,7 +28,7 @@
     display: block;
     font-size: 34rpx;
     font-weight: 700;
-    color: #1f2329;
+    color: #1f2a44;
 }
 
 .btn-primary {
@@ -37,8 +38,8 @@
     font-size: 30rpx;
     font-weight: 600;
     color: #ffffff;
-    background: #ff7a59;
-    border-radius: 20rpx;
+    background: #ff6b00;
+    border-radius: 999rpx;
 }
 
 .btn-primary::after {
@@ -68,7 +69,7 @@
 
 .seg-active {
     color: #ffffff;
-    background: #ff7a59;
+    background: #ff6b00;
     font-weight: 600;
 }
 
@@ -137,7 +138,7 @@
 .score-card {
     padding: 36rpx 32rpx;
     margin-bottom: 24rpx;
-    background: linear-gradient(135deg, #ffb59d, #ff7a59);
+    background: linear-gradient(135deg, #ffb36b, #ff6b00);
     border-radius: 28rpx;
 }
 
@@ -246,9 +247,9 @@
 /* ── 卡片通用 ── */
 .card-title {
     display: block;
-    font-size: 32rpx;
+    font-size: 30rpx;
     font-weight: 700;
-    color: #1f2329;
+    color: #1f2a44;
 }
 
 .card-sub {
@@ -596,4 +597,153 @@
     text-align: center;
     font-size: 26rpx;
     color: #3b6ef5;
+}
+
+/* ── 每日餐次堆叠柱状图 ── */
+.chart {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    height: 220rpx;
+    margin-top: 20rpx;
+}
+
+.chart-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.chart-bar {
+    display: flex;
+    flex-direction: column-reverse;
+    width: 40rpx;
+    height: 180rpx;
+    overflow: hidden;
+    background: #f4f3fa;
+    border-radius: 12rpx;
+}
+
+.chart-seg {
+    width: 100%;
+}
+
+.seg-breakfast {
+    background: #5aa9ff;
+}
+
+.seg-lunch {
+    background: #ff9f43;
+}
+
+.seg-snack {
+    background: #ff7aa2;
+}
+
+.seg-dinner {
+    background: #a78bfa;
+}
+
+.chart-label {
+    margin-top: 10rpx;
+    font-size: 20rpx;
+    color: #8a94a6;
+}
+
+.chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 20rpx;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    margin-right: 24rpx;
+    font-size: 20rpx;
+    color: #5a6475;
+}
+
+.legend-dot {
+    display: inline-block;
+    width: 14rpx;
+    height: 14rpx;
+    margin-right: 8rpx;
+    border-radius: 50%;
+}
+
+.dot-breakfast { background: #5aa9ff; }
+.dot-lunch { background: #ff9f43; }
+.dot-snack { background: #ff7aa2; }
+.dot-dinner { background: #a78bfa; }
+
+/* ── 食材分布横条 ── */
+.dist-item {
+    display: flex;
+    align-items: center;
+    margin-top: 16rpx;
+}
+
+.dist-icon {
+    width: 36rpx;
+    font-size: 26rpx;
+}
+
+.dist-name {
+    width: 100rpx;
+    font-size: 24rpx;
+    color: #1f2a44;
+}
+
+.dist-bar {
+    flex: 1;
+    height: 16rpx;
+    margin: 0 16rpx;
+    overflow: hidden;
+    background: #f2f4f8;
+    border-radius: 999rpx;
+}
+
+.dist-fill {
+    height: 100%;
+    border-radius: 999rpx;
+}
+
+.dist-pct {
+    width: 64rpx;
+    text-align: right;
+    font-size: 22rpx;
+    color: #8a94a6;
+}
+
+/* ── 新食材 ── */
+.new-foods {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 18rpx;
+}
+
+.new-food {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 25%;
+    padding: 12rpx 0;
+}
+
+.food-thumb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 68rpx;
+    height: 68rpx;
+    font-size: 38rpx;
+    border-radius: 50%;
+}
+
+.new-food-name {
+    margin-top: 8rpx;
+    font-size: 22rpx;
+    color: #1f2a44;
 }

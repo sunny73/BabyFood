@@ -63,47 +63,96 @@
         </view>
 
         <block wx:else>
-            <!-- 日期卡片：周视图一列大卡片，月视图两列卡片 -->
-            <view class="day-grid {{view === 'month' ? 'day-grid-month' : 'day-grid-week'}}">
+            <!-- 周视图：日期 × 餐次矩阵 -->
+            <view class="matrix" wx:if="{{view === 'week'}}">
+                <view class="matrix-head">
+                    <text class="matrix-head-date">日期</text>
+                    <text class="matrix-head-meal" wx:for="{{mealCols}}" wx:key="type">{{item.icon}} {{item.label}}</text>
+                </view>
                 <view
-                    wx:for="{{days}}"
+                    class="matrix-row {{item.date === selected ? 'matrix-row-active' : ''}}"
+                    wx:for="{{weekRows}}"
                     wx:key="date"
-                    class="day-card {{item.date === selected ? 'day-card-selected' : ''}} {{item.isToday ? 'day-card-today' : ''}} {{item.isFuture ? 'day-card-future' : ''}}"
                     data-date="{{item.date}}"
                     bindtap="onDayTap"
                 >
-                    <!-- 左上：星期 / 跨月提示 -->
-                    <view class="day-corner">
-                        <text class="day-weekday">{{item.weekday}}</text>
-                        <text class="day-month" wx:if="{{item.isMonthStart || (view === 'week' && item.day <= 7)}}">{{item.month}}月</text>
+                    <view class="matrix-date">
+                        <text class="matrix-weekday">{{item.weekday}}</text>
+                        <text class="matrix-day">{{item.month}}/{{item.day}}</text>
                     </view>
-                    <!-- 右上：这天吃了什么肉，如「牛肉x2」 -->
-                    <view class="day-meat-tags" wx:if="{{item.meatTags.length > 0}}">
-                        <text
-                            class="day-meat-tag"
-                            wx:for="{{item.meatTags}}"
-                            wx:for-item="tag"
-                            wx:key="label"
-                        >{{tag.label}}</text>
-                        <text class="day-meat-more" wx:if="{{item.meatMore > 0}}">+{{item.meatMore}}</text>
+                    <view
+                        class="matrix-cell {{cell.id ? 'matrix-cell-filled' : ''}}"
+                        wx:for="{{item.cells}}"
+                        wx:for-item="cell"
+                        wx:key="meal"
+                        data-id="{{cell.id}}"
+                        data-date="{{item.date}}"
+                        data-meal="{{cell.meal}}"
+                        catchtap="goEditCell"
+                    >
+                        <block wx:if="{{cell.id}}">
+                            <view class="food-thumb" style="background: {{cell.iconBg}}">{{cell.foodIcon}}</view>
+                            <text class="cell-title">{{cell.title}}</text>
+                            <view class="cell-meats" wx:if="{{cell.meatShorts.length > 0}}">
+                                <text class="cell-meat" wx:for="{{cell.meatShorts}}" wx:for-item="short" wx:key="*this">{{short}}</text>
+                            </view>
+                            <text class="cell-more" wx:if="{{cell.more > 0}}">+{{cell.more}}</text>
+                        </block>
+                        <view wx:else class="cell-plus">+</view>
                     </view>
-                    <!-- 顶部居中日期方块 -->
-                    <view class="day-num">{{item.day}}</view>
-                    <!-- 下方直接列出每餐菜名，点胶囊即可编辑 -->
-                    <view class="day-meals" wx:if="{{item.meals.length > 0}}">
-                        <view
-                            class="meal-pill"
-                            wx:for="{{item.meals}}"
-                            wx:for-item="meal"
-                            wx:key="id"
-                            data-id="{{meal.id}}"
-                            catchtap="goEditLog"
-                        >{{meal.title}}</view>
-                        <text class="day-meal-more" wx:if="{{item.mealMore > 0}}">还有 {{item.mealMore}} 餐</text>
-                    </view>
-                    <view class="day-empty" wx:else>未记录</view>
                 </view>
             </view>
+
+            <!-- 月视图：7 列月历 + 本月概览 -->
+            <block wx:else>
+                <view class="weekday-row">
+                    <text class="weekday" wx:for="{{weekdays}}" wx:key="*this">{{item}}</text>
+                </view>
+                <view class="month-grid">
+                    <view
+                        wx:for="{{monthCells}}"
+                        wx:key="key"
+                        class="month-cell {{item.empty ? 'month-cell-empty' : ''}} {{item.date === selected ? 'month-cell-selected' : ''}} {{item.isToday ? 'month-cell-today' : ''}}"
+                        data-date="{{item.date}}"
+                        bindtap="onDayTap"
+                    >
+                        <block wx:if="{{!item.empty}}">
+                            <view class="month-day {{item.isToday ? 'month-day-today' : ''}}">{{item.day}}</view>
+                            <view class="month-dot" wx:if="{{item.count > 0}}"></view>
+                            <view class="month-meats" wx:if="{{item.meatShorts.length > 0}}">
+                                <text class="month-meat" wx:for="{{item.meatShorts}}" wx:for-item="short" wx:key="*this">{{short}}</text>
+                            </view>
+                        </block>
+                    </view>
+                </view>
+
+                <view class="card overview-card" wx:if="{{monthOverview}}">
+                    <text class="card-title">本月概览</text>
+                    <view class="overview-stats">
+                        <view class="overview-stat">
+                            <text class="overview-icon">📅</text>
+                            <view>
+                                <text class="overview-num">{{monthOverview.recordedDays}} 天</text>
+                                <text class="overview-label">记录天数</text>
+                            </view>
+                        </view>
+                        <view class="overview-stat">
+                            <text class="overview-icon">🥕</text>
+                            <view>
+                                <text class="overview-num">{{monthOverview.foodCount}} 种</text>
+                                <text class="overview-label">食材种类</text>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="overview-meats" wx:if="{{monthOverview.meatTop.length > 0}}">
+                        <view class="overview-meat" wx:for="{{monthOverview.meatTop}}" wx:key="label">
+                            <view class="food-thumb" style="background: {{item.iconBg}}">{{item.icon}}</view>
+                            <text class="overview-meat-name">{{item.label}}</text>
+                            <text class="overview-meat-count">{{item.count}} 次</text>
+                        </view>
+                    </view>
+                </view>
+            </block>
 
             <!-- 选中日期的记录：每一条都能点进去编辑 -->
             <view class="card day-card">

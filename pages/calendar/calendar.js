@@ -5,12 +5,13 @@ const guard = require('../../utils/page-guard');
 const session = require('../../utils/session');
 const dateUtil = require('../../utils/date');
 const meat = require('../../utils/meat');
+const nutrition = require('../../utils/nutrition');
+const meals = require('../../utils/meals');
 
-const MEAL_ORDER = ['早餐', '午餐', '晚餐', '加餐'];
+const MEAL_ORDER = meals.MEAL_TYPES;
 
 function mealRank(item) {
-    const index = MEAL_ORDER.indexOf(item.meal_type);
-    return index < 0 ? MEAL_ORDER.length : index;
+    return meals.mealRank(item.meal_type);
 }
 
 Page({
@@ -20,7 +21,10 @@ Page({
         view: 'week',
         anchor: '',
         rangeTitle: '',
-        days: [],
+        mealCols: meals.MEALS,
+        weekRows: [],
+        monthCells: [],
+        monthOverview: null,
         selected: '',
         selectedLogs: [],
         selectedLabel: '',
@@ -78,7 +82,9 @@ Page({
         const summary = meat.summarize(logs);
         this.setData({
             rangeTitle: this.titleOf(view, from, to),
-            days: this.buildDays(view, from, to, logs),
+            weekRows: this.buildWeekRows(from, logs),
+            monthCells: this.buildMonthCells(from, to, logs),
+            monthOverview: this.buildMonthOverview(from, to, logs),
             meatSummary: summary,
             meatTotal: summary.reduce((sum, item) => sum + item.count, 0),
         });
@@ -97,66 +103,103 @@ Page({
         return text >= from && text <= to;
     },
 
-    buildDays(view, from, to, logs) {
-        const today = dateUtil.today();
+    groupByDate(logs) {
         const byDate = {};
-        logs.forEach(item => {
+        (logs || []).forEach(item => {
             if (!byDate[item.log_date]) byDate[item.log_date] = [];
             byDate[item.log_date].push(item);
         });
-        const days = [];
-        if (view === 'week') {
-            for (let i = 0; i < 7; i += 1) {
-                days.push(this.dayCell(dateUtil.addDays(from, i), byDate, today, false));
-            }
-            return days;
-        }
-        // 月视图按日期顺序排成两列卡片，不再补空白格
-        let cursor = from;
-        while (cursor <= to) {
-            days.push(this.dayCell(cursor, byDate, today, true));
-            cursor = dateUtil.addDays(cursor, 1);
-        }
-        return days;
+        return byDate;
     },
 
-    dayCell(dateText, byDate, today, isMonthView) {
-        const items = byDate[dateText] || [];
-        const date = dateUtil.parseDate(dateText);
-        const mealTypes = MEAL_ORDER.filter(type => items.some(item => item.meal_type === type));
-        const meats = meat.unionMeats(items);
-        const dayMeats = meat.summarize(items);
-        // 右上角肉类标签：按「牛肉x2」这种形式展示，周视图最多 2 个，月视图 1 个
-        const maxTags = isMonthView ? 1 : 2;
-        const meatTags = dayMeats.slice(0, maxTags).map(item => ({
-            label: item.label + 'x' + item.count,
+    // 周视图：日期为行、餐次为列的矩阵，每格显示食物图标 + 菜名。
+    buildWeekRows(from, logs) {
+        const today = dateUtil.today();
+        const byDate = this.groupByDate(logs);
+        const rows = [];
+        for (let i = 0; i < 7; i += 1) {
+            const dateText = dateUtil.addDays(from, i);
+            const date = dateUtil.parseDate(dateText);
+            const dayLogs = byDate[dateText] || [];
+            const cells = meals.MEALS.map(meal => {
+                const items = dayLogs.filter(item => item.meal_type === meal.type);
+                const first = items[0] || null;
+                return {
+                    meal: meal.type,
+                    label: meal.label,
+                    icon: meal.icon,
+                    id: first ? first.id : '',
+                    title: first ? first.title : '',
+                    foodIcon: first ? meals.foodIcon(first.title) : '',
+                    iconBg: first ? meals.iconBg(first.title) : '',
+                    meatShorts: first && first.meats ? first.meats.slice(0, 2).map(one => one.short) : [],
+                    more: Math.max(0, items.length - 1),
+                };
+            });
+            rows.push({
+                date: dateText,
+                day: date.getDate(),
+                month: date.getMonth() + 1,
+                weekday: '周' + dateUtil.weekdayLabel(dateText),
+                isToday: dateText === today,
+                isFuture: dateText > today,
+                cells,
+            });
+        }
+        return rows;
+    },
+
+    // 月视图：标准 7 列月历，周一开头，记录日加橙点。
+    buildMonthCells(from, to, logs) {
+        const today = dateUtil.today();
+        const byDate = this.groupByDate(logs);
+        const firstWeekday = dateUtil.parseDate(from).getDay();
+        const leading = firstWeekday === 0 ? 6 : firstWeekday - 1;
+        const cells = [];
+        for (let i = 0; i < leading; i += 1) {
+            cells.push({ key: 'empty-' + i, empty: true });
+        }
+        let cursor = from;
+        while (cursor <= to) {
+            const date = dateUtil.parseDate(cursor);
+            const dayLogs = byDate[cursor] || [];
+            const shorts = meat.summarize(dayLogs).slice(0, 2).map(one => one.short);
+            cells.push({
+                key: cursor,
+                date: cursor,
+                day: date.getDate(),
+                empty: false,
+                count: dayLogs.length,
+                meatShorts: shorts,
+                isToday: cursor === today,
+                isFuture: cursor > today,
+            });
+            cursor = dateUtil.addDays(cursor, 1);
+        }
+        return cells;
+    },
+
+    // 本月概览：记录天数、食材种类、主要肉类次数。
+    buildMonthOverview(from, to, logs) {
+        const days = {};
+        const foodNames = {};
+        (logs || []).forEach(item => {
+            days[item.log_date] = true;
+            nutrition.foodsOfLog(item, this.recipeMap).forEach(food => {
+                foodNames[food.name] = true;
+            });
+        });
+        const meatTop = meat.summarize(logs).slice(0, 3).map(item => ({
+            label: item.label,
             short: item.short,
-        }));
-        // 卡片里直接列出每餐菜名，点胶囊即可编辑；月视图每张卡片最多显示 2 条
-        const maxMeals = isMonthView ? 2 : 6;
-        const meals = items.slice(0, maxMeals).map(item => ({
-            id: item.id,
-            title: item.title,
-            meal_type: item.meal_type,
-            meats: item.meats || [],
+            count: item.count,
+            icon: meals.foodIcon(item.label),
+            iconBg: meals.iconBg(item.label),
         }));
         return {
-            date: dateText,
-            empty: false,
-            day: date.getDate(),
-            month: date.getMonth() + 1,
-            weekday: '周' + dateUtil.weekdayLabel(dateText),
-            isMonthStart: date.getDate() === 1,
-            isToday: dateText === today,
-            isFuture: dateText > today,
-            count: items.length,
-            mealTypes,
-            meats,
-            meatTags,
-            meatMore: Math.max(0, dayMeats.length - maxTags),
-            meals,
-            mealMore: Math.max(0, items.length - maxMeals),
-            isMonthView,
+            recordedDays: Object.keys(days).length,
+            foodCount: Object.keys(foodNames).length,
+            meatTop,
         };
     },
 
@@ -209,6 +252,16 @@ Page({
 
     onRetry() {
         this.loadRange(this.data.anchor, this.data.view);
+    },
+
+    // 点周矩阵格子：有记录就编辑，空格就新增该餐次
+    goEditCell(event) {
+        const ds = event.currentTarget.dataset;
+        if (ds.id) {
+            wx.navigateTo({ url: '/pages/log-edit/log-edit?id=' + ds.id });
+        } else if (ds.date && ds.meal) {
+            wx.navigateTo({ url: '/pages/log-edit/log-edit?date=' + ds.date + '&meal=' + ds.meal });
+        }
     },
 
     // 点某一条记录 → 进入编辑页

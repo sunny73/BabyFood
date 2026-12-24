@@ -80,6 +80,57 @@
                 </view>
             </view>
 
+            <!-- 每日餐次堆叠柱状图 -->
+            <view class="card" wx:if="{{charts}}">
+                <text class="card-title">每日餐次</text>
+                <text class="card-sub">按早餐 / 午餐 / 下午茶·水果 / 晚餐统计</text>
+                <view class="chart">
+                    <view class="chart-col" wx:for="{{charts.cols}}" wx:key="label">
+                        <view class="chart-bar">
+                            <view
+                                class="chart-seg {{seg.cls}}"
+                                wx:for="{{item.segs}}"
+                                wx:for-item="seg"
+                                wx:key="cls"
+                                style="height: {{seg.h}}%"
+                            ></view>
+                        </view>
+                        <text class="chart-label">{{item.label}}</text>
+                    </view>
+                </view>
+                <view class="chart-legend">
+                    <text class="legend-item"><text class="legend-dot dot-breakfast"></text>早餐</text>
+                    <text class="legend-item"><text class="legend-dot dot-lunch"></text>午餐</text>
+                    <text class="legend-item"><text class="legend-dot dot-snack"></text>下午茶</text>
+                    <text class="legend-item"><text class="legend-dot dot-dinner"></text>晚餐</text>
+                </view>
+            </view>
+
+            <!-- 食材分布横条 -->
+            <view class="card" wx:if="{{charts && charts.distribution.length > 0}}">
+                <text class="card-title">食材分布</text>
+                <text class="card-sub">按识别到的食材类别统计占比</text>
+                <view class="dist-item" wx:for="{{charts.distribution}}" wx:key="key">
+                    <text class="dist-icon">{{item.icon}}</text>
+                    <text class="dist-name">{{item.label}}</text>
+                    <view class="dist-bar">
+                        <view class="dist-fill" style="width: {{item.pct}}%; background: {{item.color}}"></view>
+                    </view>
+                    <text class="dist-pct">{{item.pct}}%</text>
+                </view>
+            </view>
+
+            <!-- 新食材 -->
+            <view class="card" wx:if="{{charts && charts.newFoods.length > 0}}">
+                <text class="card-title">⭐ {{charts.newFoodTitle}}</text>
+                <view class="new-foods">
+                    <view class="new-food" wx:for="{{charts.newFoods}}" wx:key="name">
+                        <view class="food-thumb" style="background: {{item.iconBg}}">{{item.icon}}</view>
+                        <text class="new-food-name">{{item.name}}</text>
+                    </view>
+                </view>
+            </view>
+
             <!-- 结论 -->
             <view class="card" wx:if="{{report.findings.length > 0}}">
                 <text class="card-title">这段时间吃得怎么样</text>

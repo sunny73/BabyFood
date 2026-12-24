@@ -18,6 +18,7 @@
     <block wx:else>
         <!-- 宝宝月龄卡片 -->
         <view class="baby-card" bindtap="goBaby">
+            <view class="baby-avatar">👶</view>
             <view class="baby-left">
                 <text class="baby-name">{{baby.name || '添加宝宝'}}</text>
                 <text class="baby-age" wx:if="{{hasBaby}}">{{ageText}}</text>
@@ -51,11 +52,11 @@
             </view>
         </view>
 
-        <!-- 今日记录 -->
-        <view class="card">
-            <view class="card-head">
-                <text class="card-title">今天吃了什么</text>
-                <text class="card-date">{{todayLabel}}</text>
+        <!-- 今日记录：按餐次分色卡片 -->
+        <view class="today-section">
+            <view class="section-head">
+                <text class="section-title">今日记录</text>
+                <text class="section-date">{{todayLabel}}</text>
             </view>
 
             <view wx:if="{{loading}}" class="inline-state">加载中…</view>
@@ -66,38 +67,40 @@
             </view>
 
             <block wx:else>
-                <view class="meal-group" wx:for="{{mealGroups}}" wx:for-item="group" wx:key="type">
+                <view
+                    class="meal-group meal-{{group.theme}}"
+                    wx:for="{{mealGroups}}"
+                    wx:for-item="group"
+                    wx:key="type"
+                >
                     <view class="meal-head">
-                        <text class="meal-name">{{group.type}}</text>
-                        <view class="meal-add" data-meal="{{group.type}}" bindtap="goAddLog">+ 添加</view>
+                        <text class="meal-name">{{group.icon}} {{group.label}}</text>
                     </view>
-                    <view wx:if="{{group.items.length === 0}}" class="meal-empty">还没记录</view>
                     <view
-                        class="log-item"
+                        class="food-row"
                         wx:for="{{group.items}}"
                         wx:for-item="log"
                         wx:key="id"
                         data-id="{{log.id}}"
                         bindtap="goEditLog"
                     >
-                        <view class="log-main">
-                            <text class="log-title">{{log.title}}</text>
-                            <text class="log-sub" wx:if="{{log.amount || log.reaction}}">
-                                {{log.amount}}{{log.amount && log.reaction ? ' · ' : ''}}{{log.reaction}}
-                            </text>
-                            <text class="log-note" wx:if="{{log.note}}">{{log.note}}</text>
+                        <view class="food-thumb" style="background: {{log.iconBg}}">{{log.foodIcon}}</view>
+                        <view class="food-main">
+                            <text class="food-title">{{log.title}}</text>
+                            <text class="food-sub" wx:if="{{log.amount}}">约 {{log.amount}}</text>
+                            <text class="food-sub" wx:elif="{{log.reaction}}">{{log.reaction}}</text>
                         </view>
-                        <view
-                            class="log-recipe"
-                            wx:if="{{log.recipe_id}}"
-                            data-id="{{log.recipe_id}}"
-                            catchtap="goRecipe"
-                        >做法</view>
+                        <text class="food-arrow">›</text>
+                    </view>
+                    <view class="meal-add-dash" data-meal="{{group.type}}" bindtap="goAddLog">
+                        + 添加{{group.label}}记录
                     </view>
                 </view>
 
+                <button class="btn-primary" bindtap="goAddLog">+ 添加记录</button>
+
                 <view wx:if="{{logs.length === 0}}" class="empty-tip">
-                    <text class="empty-text">今天还没有记录，点上面的「+ 添加」开始记第一餐。</text>
+                    <text class="empty-text">今天还没有记录，点上面的「+ 添加记录」开始记第一餐。</text>
                 </view>
             </block>
         </view>

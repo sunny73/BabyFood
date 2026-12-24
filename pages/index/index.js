@@ -4,8 +4,9 @@ const guard = require('../../utils/page-guard');
 const session = require('../../utils/session');
 const dateUtil = require('../../utils/date');
 const advice = require('../../utils/advice');
+const meals = require('../../utils/meals');
 
-const MEAL_ORDER = ['早餐', '午餐', '晚餐', '加餐'];
+const MEAL_ORDER = meals.MEAL_TYPES;
 
 Page({
     data: {
@@ -79,10 +80,21 @@ Page({
     },
 
     groupLogs(logs) {
-        return MEAL_ORDER.map(type => ({
-            type,
-            items: logs.filter(item => item.meal_type === type),
-        }));
+        return meals.MEALS.map(meal => {
+            const items = logs
+                .filter(item => item.meal_type === meal.type)
+                .map(item => Object.assign({}, item, {
+                    foodIcon: meals.foodIcon(item.title),
+                    iconBg: meals.iconBg(item.title),
+                }));
+            return {
+                type: meal.type,
+                label: meal.label,
+                icon: meal.icon,
+                theme: meal.theme,
+                items,
+            };
+        });
     },
 
     onRetry() {

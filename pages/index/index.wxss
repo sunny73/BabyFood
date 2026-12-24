@@ -1,16 +1,17 @@
 .page {
     box-sizing: border-box;
     min-height: 100vh;
-    padding: 24rpx 32rpx 64rpx;
+    padding: 24rpx 28rpx 64rpx;
+    background: linear-gradient(180deg, #f3f0ff 0%, #f8f8fc 260rpx, #f8f8fc 100%);
 }
 
 .card {
     box-sizing: border-box;
-    padding: 32rpx;
+    padding: 28rpx 30rpx;
     margin-bottom: 24rpx;
     background: #ffffff;
     border-radius: 28rpx;
-    box-shadow: 0 8rpx 28rpx rgba(31, 35, 41, 0.06);
+    box-shadow: 0 8rpx 28rpx rgba(88, 74, 148, 0.06);
 }
 
 .state-card {
@@ -27,7 +28,7 @@
     display: block;
     font-size: 34rpx;
     font-weight: 700;
-    color: #1f2329;
+    color: #1f2a44;
 }
 
 .state-desc {
@@ -39,47 +40,62 @@
 }
 
 .btn-primary {
-    margin-top: 36rpx;
+    margin-top: 24rpx;
     height: 88rpx;
     line-height: 88rpx;
     font-size: 30rpx;
     font-weight: 600;
     color: #ffffff;
-    background: #ff7a59;
-    border-radius: 20rpx;
+    background: #ff6b00;
+    border-radius: 999rpx;
+    box-shadow: 0 8rpx 20rpx rgba(255, 107, 0, 0.22);
 }
 
 .btn-primary::after {
     border: none;
 }
 
-/* 宝宝卡片 */
+/* 宝宝卡片：淡紫云朵渐变 + 卡通头像 */
 .baby-card {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 36rpx 32rpx;
+    padding: 28rpx 30rpx;
     margin-bottom: 24rpx;
-    background: linear-gradient(135deg, #ffb59d, #ff7a59);
+    background: linear-gradient(135deg, #e9e2ff, #f9e7f0);
     border-radius: 28rpx;
+    box-shadow: 0 8rpx 24rpx rgba(88, 74, 148, 0.08);
+}
+
+.baby-avatar {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 92rpx;
+    height: 92rpx;
+    margin-right: 22rpx;
+    font-size: 56rpx;
+    background: #ffffff;
+    border-radius: 50%;
 }
 
 .baby-left {
     flex: 1;
+    min-width: 0;
 }
 
 .baby-name {
     display: block;
-    font-size: 40rpx;
+    font-size: 36rpx;
     font-weight: 700;
-    color: #ffffff;
+    color: #1f2a44;
 }
 
 .baby-age {
     display: block;
-    margin-top: 10rpx;
-    font-size: 26rpx;
-    color: rgba(255, 255, 255, 0.9);
+    margin-top: 6rpx;
+    font-size: 24rpx;
+    color: #6b6f8a;
 }
 
 .baby-right {
@@ -88,15 +104,15 @@
 
 .baby-stage {
     display: block;
-    font-size: 24rpx;
-    color: rgba(255, 255, 255, 0.95);
+    font-size: 22rpx;
+    color: #ff6b00;
 }
 
 .baby-edit {
     display: block;
-    margin-top: 12rpx;
-    font-size: 24rpx;
-    color: rgba(255, 255, 255, 0.75);
+    margin-top: 10rpx;
+    font-size: 22rpx;
+    color: #8a94a6;
 }
 
 /* 卡片头 */
@@ -108,9 +124,9 @@
 }
 
 .card-title {
-    font-size: 32rpx;
+    font-size: 30rpx;
     font-weight: 700;
-    color: #1f2329;
+    color: #1f2a44;
 }
 
 .card-date {
@@ -121,12 +137,12 @@
 /* 建议 */
 .advice-headline {
     display: block;
-    padding: 24rpx 28rpx;
-    font-size: 28rpx;
+    padding: 22rpx 26rpx;
+    font-size: 27rpx;
     font-weight: 600;
     line-height: 1.6;
-    color: #b3472a;
-    background: #fff4ef;
+    color: #c25100;
+    background: #fff4ea;
     border-radius: 18rpx;
 }
 
@@ -140,7 +156,7 @@
     width: 10rpx;
     height: 10rpx;
     margin: 16rpx 16rpx 0 0;
-    background: #ff7a59;
+    background: #ff6b00;
     border-radius: 50%;
 }
 
@@ -171,21 +187,43 @@
     justify-content: space-between;
     margin-top: 20rpx;
     padding: 20rpx 24rpx;
-    background: #f7f8fb;
+    background: #f7f6ff;
     border-radius: 16rpx;
 }
 
 .link-text {
     font-size: 26rpx;
-    color: #3b6ef5;
+    color: #ff6b00;
 }
 
 .link-arrow {
     font-size: 28rpx;
-    color: #3b6ef5;
+    color: #ff6b00;
 }
 
-/* 记录 */
+/* 今日记录 */
+.today-section {
+    margin-bottom: 24rpx;
+}
+
+.section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 4rpx 8rpx 18rpx;
+}
+
+.section-title {
+    font-size: 32rpx;
+    font-weight: 700;
+    color: #1f2a44;
+}
+
+.section-date {
+    font-size: 24rpx;
+    color: #8a94a6;
+}
+
 .inline-state {
     padding: 40rpx 0;
     text-align: center;
@@ -215,91 +253,110 @@
     border-radius: 999rpx;
 }
 
-.meal-group {
-    padding: 20rpx 0;
-    border-top: 2rpx solid #f2f4f8;
+/* 圆形食物缩略图 */
+.food-thumb {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 68rpx;
+    height: 68rpx;
+    margin-right: 20rpx;
+    font-size: 38rpx;
+    border-radius: 50%;
 }
 
-.meal-group:first-child {
-    border-top: none;
+/* 餐次分组卡片 */
+.meal-group {
+    padding: 22rpx 24rpx 20rpx;
+    margin-bottom: 20rpx;
+    border-radius: 26rpx;
+}
+
+.meal-breakfast {
+    background: #eaf3ff;
+}
+
+.meal-lunch {
+    background: #fff0e6;
+}
+
+.meal-snack {
+    background: #ffeef2;
+}
+
+.meal-dinner {
+    background: #f2ecff;
 }
 
 .meal-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    margin-bottom: 14rpx;
 }
 
 .meal-name {
     font-size: 28rpx;
-    font-weight: 600;
-    color: #1f2329;
+    font-weight: 700;
+    color: #1f2a44;
 }
 
-.meal-add {
-    padding: 8rpx 24rpx;
-    font-size: 24rpx;
-    color: #ff7a59;
-    background: #fff1ec;
-    border-radius: 999rpx;
-}
-
-.meal-empty {
-    margin-top: 12rpx;
-    font-size: 24rpx;
-    color: #b0b7c3;
-}
-
-.log-item {
+.food-row {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    margin-top: 16rpx;
-    padding: 20rpx 24rpx;
-    background: #f7f8fb;
-    border-radius: 16rpx;
+    padding: 16rpx 18rpx;
+    margin-bottom: 12rpx;
+    background: #ffffff;
+    border-radius: 20rpx;
+    box-shadow: 0 4rpx 14rpx rgba(31, 42, 68, 0.04);
 }
 
-.log-main {
+.food-row:active {
+    background: #fffaf6;
+}
+
+.food-main {
     flex: 1;
     min-width: 0;
 }
 
-.log-title {
+.food-title {
     display: block;
     font-size: 28rpx;
-    color: #1f2329;
+    font-weight: 600;
+    color: #1f2a44;
 }
 
-.log-sub {
+.food-sub {
     display: block;
-    margin-top: 6rpx;
-    font-size: 24rpx;
+    margin-top: 4rpx;
+    font-size: 22rpx;
     color: #8a94a6;
 }
 
-.log-note {
-    display: block;
-    margin-top: 6rpx;
-    font-size: 24rpx;
-    color: #a8b1c0;
+.food-arrow {
+    flex-shrink: 0;
+    margin-left: 12rpx;
+    font-size: 32rpx;
+    color: #b8bfd0;
 }
 
-.log-recipe {
-    flex-shrink: 0;
-    margin-left: 20rpx;
-    padding: 8rpx 20rpx;
+.meal-add-dash {
+    padding: 14rpx 0;
+    text-align: center;
     font-size: 24rpx;
-    color: #3b6ef5;
-    background: #e8efff;
-    border-radius: 999rpx;
+    color: #8a94a6;
+    background: rgba(255, 255, 255, 0.55);
+    border: 2rpx dashed #d8deea;
+    border-radius: 18rpx;
 }
 
 .empty-tip {
     margin-top: 20rpx;
     padding: 24rpx;
     text-align: center;
-    background: #f7f8fb;
+    background: #f7f8fc;
     border-radius: 16rpx;
 }
 
@@ -319,5 +376,5 @@
 .footer-link-strong {
     margin-top: 20rpx;
     font-weight: 600;
-    color: #ff7a59;
+    color: #ff6b00;
 }
